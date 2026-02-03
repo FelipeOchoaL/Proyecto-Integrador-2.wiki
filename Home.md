@@ -22,14 +22,14 @@ The user accesses the web platform and provides a textual description of the pro
 After processing the information, the system presents the user with a reduced set of relevant patents, grouped by their semantic relationships and similarities to the entered description. The user can manually review the results, explore the information associated with each patent, and use these results to support early decision-making in the design process.
 
 ## 5. Specific Concepts
-- Patent: Legal document that protects an invention by granting exclusive rights over its exploitation.  
+**Patent:** A legal document that protects an invention by granting exclusive rights over its use or exploitation.
 
-- Morphological analysis: Study of the form and structure of a product or system.  
+**Morphological analysis:** The study of the form and structural characteristics of a product or system.
 
-- Natural Language Processing (NLP): A set of techniques that allow computational systems to process and understand human text.  
+**Natural Language Processing (NLP):** A set of computational techniques that enable systems to process and understand human language.
 
-- Clustering: Grouping technique that organizes elements according to their similarity.  
+**Clustering:** A technique used to group elements based on similarity.
 
-- Semantics: Relationship of meaning between concepts or texts.  
+**Semantics:** The study of meaning and relationships between concepts or texts.
 
-- Automation: Use of computer systems to execute processes with minimal human intervention.
+**Automation:** The use of computer systems to execute processes with minimal human intervention.
