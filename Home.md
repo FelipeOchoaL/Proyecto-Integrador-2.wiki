@@ -22,7 +22,7 @@ The user accesses the web platform and provides a textual description of the pro
 After processing the information, the system presents the user with a reduced set of relevant patents, grouped according to their semantic relationship and similarities with the entered description. The user can manually review the results, explore the information associated with each patent, and use these results to support early decision-making in the design process.
 
 ## 5. Specific Concepts
-*Patent:* Legal document that protects an invention by granting exclusive rights over its exploitation.  
+*Patent: Legal document that protects an invention by granting exclusive rights over its exploitation.  
 
 **Morphological analysis:** Study of the form and structure of a product or system.  
 
