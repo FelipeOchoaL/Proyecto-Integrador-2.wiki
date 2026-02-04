@@ -7,7 +7,11 @@ As a response to this need, the development of a web page capable of automating 
 
 ## 2. Roles
 
-**Felipe Ochoa Lotero:**
+**Jean Carlo Ardila Acevedo:** Frontend Developer
+**Felipe Ochoa Lotero:** Backend Developer
+**Maria Antonia Muñoz Jimenez:** Tester/QA
+**Esteban Villa Parra:** User Experience
+**Juan Jose Restrepo Hernandez:** Analyst/Scrum master
 
 ## 3. Target Audience and Context
 
