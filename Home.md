@@ -28,7 +28,7 @@ The solution will be used in academic, business, and research environments throu
 ## 4. User Interaction Process
 The user accesses the web platform and provides a textual description of the product or project through a form available in the interface. Once the information is entered, the software initiates the analysis process through the platform.  
 
-After processing the information, the system presents the user with a reduced set of relevant patents, grouped by their semantic relationships and similarities to the entered description. The user can manually review the results, explore the information associated with each patent, and use these results to support early decision-making in the design process.
+After processing the information, the system presents to the user with a reduced set of relevant patents, grouped by their semantic relationships and similarities to the entered description. The user can manually review the results, explore the information associated with each patent, and use these results to support early decision-making in the design process.
 
 ## 5. Specific Concepts
 **Patent:** A legal document that protects an invention by granting exclusive rights over its use or exploitation.
