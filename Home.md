@@ -6,7 +6,6 @@ In design and engineering projects, one of the main risks in product development
 As a response to this need, the development of a web page capable of automating the process of retrieving relevant patents from a textual description, that is, a prompt, of a product or project in the conceptual phase is proposed. This description would allow the early identification of morphological or functional similarities with existing patents.
 
 ## 2. Roles
-
 **Jean Carlo Ardila Acevedo (jardilaa@eafit.edu.co):** Frontend Developer
 
 **Felipe Ochoa Lotero (fochoal@eafit.edu.co):** Backend Developer
@@ -28,7 +27,7 @@ The solution will be used in academic, business, and research environments throu
 ## 4. User Interaction Process
 The user accesses the web platform and provides a textual description of the product or project through a form available in the interface. Once the information is entered, the software initiates the analysis process through the platform.  
 
-After processing the information, the system presents to the user with a reduced set of relevant patents, grouped by their semantic relationships and similarities to the entered description. The user can manually review the results, explore the information associated with each patent, and use these results to support early decision-making in the design process.
+After processing the information, the system presents to the user a reduced set of relevant patents, clustered by their semantic relationships and similarities to the entered description. Finally, the user can manually review the results, explore the information associated with each patent, and use these results to support early decision-making in the design process.
 
 ## 5. Specific Concepts
 **Patent:** A legal document that protects an invention by granting exclusive rights over its use or exploitation.
