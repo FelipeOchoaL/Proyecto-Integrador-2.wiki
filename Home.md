@@ -14,7 +14,7 @@ Those are already defined by you with your group.
 The system is aimed at designers, engineers, entrepreneurs, companies, and research groups who are developing products or inventions in the conceptual phase and need to evaluate their viability in terms of patentability before moving on to later stages of the design process.
 
 ### 3.2 Context of Use
-The solution will be used in academic, business, and research environments through a web platform accessible from a browser. The system will interact with patent databases for information retrieval, allowing users to support their design decisions from the early stages of product development.
+The solution will be used in academic, business, and research environments through a web platform accessible from the user’s device. The system will interact with patent databases for information retrieval, allowing users to support their design decisions from the early stages of product development.
 
 ## 4. User Interaction Process
 The user accesses the web platform and provides a textual description of the product or project through a form available in the interface. Once the information is entered, the software initiates the analysis process through the platform.  
