@@ -7,11 +7,11 @@ As a response to this need, the development of a web page capable of automating 
 
 ## 2. Roles
 
-**Jean Carlo Ardila Acevedo:** Frontend Developer
-**Felipe Ochoa Lotero:** Backend Developer
-**Maria Antonia Muñoz Jimenez:** Tester/QA
-**Esteban Villa Parra:** User Experience
-**Juan Jose Restrepo Hernandez:** Analyst/Scrum master
+**Jean Carlo Ardila Acevedo (jardilaa@eafit.edu.co):** Frontend Developer
+**Felipe Ochoa Lotero (fochoal@eafit.edu.co):** Backend Developer
+**Maria Antonia Muñoz Jimenez (mamunozj@eafit.edu.co):** Tester/QA
+**Esteban Villa Parra (evillap1@eafit.edu.co):** User Experience
+**Juan Jose Restrepo Hernandez (jjrestrepH@eafit.edu.co):** Analyst/Scrum master
 
 ## 3. Target Audience and Context
 
