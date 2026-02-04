@@ -6,7 +6,8 @@ In design and engineering projects, one of the main risks in product development
 As a response to this need, the development of a web page capable of automating the process of retrieving relevant patents from a textual description, that is, a prompt, of a product or project in the conceptual phase is proposed. This description would allow the early identification of morphological or functional similarities with existing patents.
 
 ## 2. Roles
-Those are already defined by you with your group.
+
+**Felipe Ochoa Lotero:**
 
 ## 3. Target Audience and Context
 
