@@ -41,3 +41,102 @@ After processing the information, the system presents to the user a reduced set 
 **Semantics:** The study of meaning and relationships between concepts or texts.
 
 **Automation:** The use of computer systems to execute processes with minimal human intervention.
+
+---
+# Determination of Needs
+
+## 6. Functional requirements
+**- RF01 – Product description input:** The system must allow the user to enter a free-text description of the product or invention in its conceptual phase, without format restrictions.
+
+**- RF02 – File upload as search context:** The system must allow the user to upload one or more files (for example, PDF or TXT) containing information about the product or project, so that the system uses this content as context for the analysis and search of related patents.
+
+**- RF03 – Automatic translation for processing:** The system must automatically translate the user’s input description into the language required for internal processing and return the results in the user’s original language.
+
+**- RF04 – Semantic similarity analysis:** The system must analyze the product description to identify functional and morphological similarities with existing patents, even when different terminology is used.
+
+**- RF05 – Retrieval of relevant patents:** The system must retrieve a reduced set of relevant patents based on the similarity analysis performed on the input description.
+
+**- RF06 – Semantic clustering of results:** The system must automatically group the retrieved patents into clusters according to their semantic similarity.
+
+**- RF07 – Detection of potential competitors:** The system must identify potential competitors when the same company or patent holder appears repeatedly within a cluster.
+
+**- RF08 – Initial visualization of results:** The system must display the five (5) most relevant results in the initial view without requiring vertical scrolling, including the patent code and a representative image.
+
+**- RF09 – Visual summary per cluster:** The system must present a visual summary for each cluster that includes the number of patents, the associated codes, and between one (1) and three (3) representative images, prioritizing technical diagrams when available.
+
+**- RF10 – Progressive exploration of patent information:** The system must allow the user to progressively explore patent information from the cluster level down to the individual patent detail, including temporal evolution information when available.
+
+**- RF11 – Links to official sources:** The system must display each patent number and provide a direct link to the corresponding official database.
+
+**- RF12 – User registration and authentication:** The system must require user registration and authentication to access patent search and visualization functionalities.
+
+**- RF13 – Export of results in PDF:** The system must allow the user to export patent codes and summarized cluster information in PDF format.
+
+**- RF14 – Handling of empty results:** The system must inform the user when no similar patents are found and request a reformulation of the input description.
+
+**- RF15 – Persistence of search context:** The system must preserve the user’s search context during the session to allow iterative reformulation of the description.
+
+## 7. Competitor Analysis
+### **Application 1: [Lens.org](http://lens.org/) (The Lens)**
+
+**Provider Company:**
+
+Cambia Information (non-profit organization based in Australia)
+
+**Cost:**
+
+- General public access: Free
+- Individual commercial use license: ~ $1,000 USD/year
+- Enterprise institutional accounts: From $5,000 USD/year
+
+**What it does:**
+
+[Lens.org](http://lens.org/) provides a large patent database with powerful search tools. Users can search by keywords, classifications, and other filters to find patent documents from many countries.
+
+**Differentiating factor:**
+
+Our solution automatically groups and filters results by meaning, making it easier for non-experts to find the most relevant patents quickly. [Lens.org](http://lens.org/) returns broad lists that require manual review.
+
+---
+
+### **Application 2: IPRally**
+
+**Provider Company:**
+
+IPRally Technologies Oy (technology startup based in Helsinki, Finland)
+
+**Cost:**
+
+- Base plan: ~ €3,000 – €5,000 EUR/year
+- Trial period: Free for limited time
+- Enterprise plans: Custom pricing
+
+**What it does:**
+
+IPRally uses advanced graph and technical analysis tools to map deep relationships between patents. It is designed for legal professionals who need detailed technical and legal insights.
+
+**Differentiating factor:**
+
+Our system lets any user describe an idea in simple terms and get relevant results without needing specialized patent or legal knowledge; IPRally assumes users already know patent terminology.
+
+---
+
+### **Application 3: PQAI (Patent Query AI)**
+
+**Provider Company:**
+
+Open-source project led by Sam Zellner and open-source community contributors
+
+**Cost:**
+
+- Basic plan: Free (searches limited to 20 results)
+- PQAI+ (Plus): $20 USD/month ($240 USD/year)
+- Enterprise plan: ~ $700 USD/month (advanced API and private deployment)
+
+**What it does:**
+
+PQAI provides an AI-based patent search from natural language queries, returning a ranked list of matching patents.
+
+**Differentiating factor:**
+
+Our solution not only finds relevant patents but also organizes them into semantic clusters so users can see how patents relate conceptually, which helps interpret results faster than a simple ranked list.
