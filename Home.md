@@ -140,3 +140,6 @@ PQAI provides an AI-based patent search from natural language queries, returning
 **Differentiating factor:**
 
 Our solution not only finds relevant patents but also organizes them into semantic clusters so users can see how patents relate conceptually, which helps interpret results faster than a simple ranked list.
+---
+## 8. Story Mapping
+![Patentes(story mapping) (1)](https://github.com/user-attachments/assets/81624b3d-6634-42a9-8485-85b9eb44d8ef)
