@@ -145,4 +145,5 @@ Our solution not only finds relevant patents but also organizes them into semant
 ![Patentes(story mapping) (1)](https://github.com/user-attachments/assets/81624b3d-6634-42a9-8485-85b9eb44d8ef)
 ---
 ## 9. Interactive Mockup
+In this section you can explore the interactive prototype of the software created in Figma.
 [Figma Interactive Prototype](https://www.figma.com/design/UJkKDXEXLjERvhifLw10xN/Mockup-1?node-id=0-1&t=DI7g8LFhw4KGJ1mi-1)
