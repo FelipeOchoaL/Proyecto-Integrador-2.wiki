@@ -42,6 +42,11 @@ After processing the information, the system presents to the user a reduced set 
 
 **Automation:** The use of computer systems to execute processes with minimal human intervention.
 
+**Patent Number:** The unique identifier assigned to a specific patent document. It refers to one exact patent.
+Example: CN109838351B identifies one specific patent.
+
+**Patent Code (Classification Code):**A code that represents a specific technological feature or technical field, not a single patent. It is used to group patents by technical characteristics. Example: F03D13/25 
+
 ---
 # Determination of Needs
 
