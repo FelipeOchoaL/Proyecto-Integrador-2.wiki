@@ -144,6 +144,101 @@ Our solution not only finds relevant patents but also organizes them into semant
 ## 8. Story Mapping
 ![Patentes(story mapping) (1)](https://github.com/user-attachments/assets/81624b3d-6634-42a9-8485-85b9eb44d8ef)
 ---
-## 9. Interactive Mockup
+## 9. Architecture desing
+
+### Scope:
+Through this solution, it is expected that, by means of the app, users will be able to consult existing patents using scripts in which AI identifies similarities or already created patents related to the solution or product. The MVP would allow users to interact within the application in a fluent way where they can add images and text to find and compare this patents.
+Transforming a free-text product description into a reduced, semantically relevant, and clustered set of patent codes.
+
+### non-functional requirements:
+
+NFR- 1 – Interoperability
+The system must be able to integrate with different external patent databases through standard interfaces.
+________________________________________
+NFR- 2 – Secure Access to Patent Data
+All communication between the web platform and external patent databases (such as USPTO or EPO) must use secure protocols to ensure data integrity and confidentiality.
+________________________________________
+NFR- 3  – Semantic Analysis Performance
+The system must process a conceptual product or project description and return a reduced set of semantically relevant patents within an acceptable time, which should not exceed 10 seconds under normal operating conditions.
+________________________________________
+NFR- 4  – Result Interpretability
+Patent search results must be presented in a structured way and grouped according to their semantic similarity, allowing users to easily identify morphological or functional overlaps with their project.
+________________________________________
+NFR- 5  – Academic Reproducibility of the Analysis
+The system must allow the same analysis to be repeated under the same conditions (same project description and same patent data sources), producing comparable results to support academic evaluation and validation processes.
+
+### Component description
+
+1. Web Client (Frontend)
+Description
+
+The Web Client is the user-facing component of the system. It provides a graphical interface that allows users to enter a textual description (prompt) of a product or project in its conceptual phase. It also displays the retrieved patents and their clustering results in a structured and visual manner, enabling manual review and exploration.
+
+Technologies
+- HTML5
+- CSS3 
+- JavaScript
+- React.js or Angular (optional)
+- RESTful communication over HTTPS
+
+2. Backend API (Application Server)
+Description
+
+The Backend API acts as the central orchestrator of the system. It receives requests from the Web Client, manages request validation and error handling, and coordinates the interaction between the Patent Retrieval Engine, the AI/NLP Component, and the Clustering Module. This component is responsible for the overall workflow and business logic of the application.
+
+Technologies
+
+- .NET Web API or Node.js or Python (FastAPI or Flask)
+- RESTful services
+- JSON for data exchange
+
+3. Patent Retrieval Engine
+Description
+
+The Patent Retrieval Engine is responsible for searching and filtering relevant patents from the database based on the processed user prompt. It applies information retrieval techniques, keyword matching, and semantic similarity search to identify potentially related patents.
+
+Technologies
+- Python-based retrieval services
+- Elasticsearch or similar search engines
+- NLP libraries for text processing
+
+4. AI / NLP / ML Component
+Description
+
+This component performs semantic analysis of the user-provided prompt and patent documents. It generates embeddings, extracts relevant features, and computes similarity metrics that enable a deeper understanding of morphological and functional relationships between the input description and existing patents. This component can be implemented as an internal service or integrated through external AI APIs.
+
+Technologies
+
+- External AI APIs (e.g., OpenAI, Google Gemini, Hugging Face)
+- Python (PyTorch, TensorFlow, spaCy)
+- Natural Language Processing and Machine Learning models
+
+5. Clustering and Similarity Module
+Description
+
+The Clustering and Similarity Module groups the retrieved patents based on their semantic similarity to the user prompt and to each other. Its goal is to reduce the volume of results and organize patents into meaningful clusters, facilitating efficient analysis and decision-making by the user.
+
+Technologies
+
+- Python
+- Scikit-learn (K-Means, hierarchical clustering)
+- Vector similarity algorithms (cosine similarity, Euclidean distance)
+
+6. Patent Database and Search Index
+Description
+
+This subsystem stores patent documents and their associated metadata, including textual content and indexing information. It supports efficient retrieval through keyword-based search and vector-based similarity queries, enabling scalable and fast access to large patent collections.
+
+Technologies
+
+- Relational databases (PostgreSQL or MySQL) or non relational(MongoDB)
+- Search engines (Elasticsearch)
+
+### Component Diagram
+
+<img width="2467" height="2594" alt="Diagrama en blanco (3)" src="https://github.com/user-attachments/assets/8b00106b-6a79-4361-b08d-8f9b2a496345" />
+
+---
+## 10. Interactive Mockup
 In this section you can explore the interactive prototype of the software created in Figma.
 [Figma Interactive Prototype](https://www.figma.com/design/UJkKDXEXLjERvhifLw10xN/Mockup-1?node-id=0-1&t=DI7g8LFhw4KGJ1mi-1)
