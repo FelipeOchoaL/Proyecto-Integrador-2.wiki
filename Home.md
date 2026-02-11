@@ -246,4 +246,4 @@ Technologies
 ---
 ## 10. Interactive Mockup
 In this section you can explore the interactive prototype of the software created in Figma.
-[Figma Interactive Prototype](https://www.figma.com/design/UJkKDXEXLjERvhifLw10xN/Mockup-1?node-id=0-1&t=DI7g8LFhw4KGJ1mi-1)
+[Figma Interactive Prototype](https://www.figma.com/design/UJkKDXEXLjERvhifLw10xN/Mockup-1?node-id=0-1&t=Y05x8vZhDFxQnLg1-1)
