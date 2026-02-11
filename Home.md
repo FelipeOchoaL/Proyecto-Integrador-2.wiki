@@ -236,7 +236,7 @@ Technologies
 
 ### Component Diagram
 
-<img width="2467" height="2594" alt="Diagrama en blanco (3)" src="https://github.com/user-attachments/assets/8b00106b-6a79-4361-b08d-8f9b2a496345" />
+<img width="2467" height="1628" alt="Diagrama en blanco (4)" src="https://github.com/user-attachments/assets/32b1acb8-36ac-432e-89bb-8928822ca207" />
 
 ---
 ## 10. Interactive Mockup
