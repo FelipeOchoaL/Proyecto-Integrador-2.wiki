@@ -102,7 +102,7 @@ Our solution automatically groups and filters results by meaning, making it easi
 
 ---
 
-### Application 2: IPRally
+### Application 2: [iprally.com](https://www.iprally.com/) IPRally
 
 **Provider Company:** IPRally Technologies Oy (technology startup based in Helsinki, Finland)
 
