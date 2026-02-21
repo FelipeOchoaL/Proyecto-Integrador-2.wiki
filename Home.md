@@ -95,31 +95,31 @@ After processing the information, the system presents to the user a reduced set 
 - Enterprise institutional accounts: From $5,000 USD/year
 
 **What it does:**
-[Lens.org](http://lens.org/) provides a large patent database with powerful search tools. Users can search by keywords, classifications, and other filters to find patent documents from many countries.
+Lens provides a large patent database with powerful search tools. Users can search by keywords, classifications, and other filters to find patent documents from many countries.
 
 **Differentiating factor:**
-Our solution automatically groups and filters results by meaning, making it easier for non-experts to find the most relevant patents quickly. [Lens.org](http://lens.org/) returns broad lists that require manual review.
+Our solution automatically groups and filters results by meaning, making it easier for non-experts to find the most relevant patents quickly. While Lens returns broad lists that require manual review.
 
 ---
 
-### Application 2: [iprally.com](https://www.iprally.com/) IPRally
+### Application 2: [IPRally.com](https://www.iprally.com/) IPRally
 
 **Provider Company:** IPRally Technologies Oy (technology startup based in Helsinki, Finland)
 
 **Cost:**
 - Base plan: ~ €3,000 – €5,000 EUR/year
-- Trial period: Free for limited time
+- Trial period: Free for a limited time
 - Enterprise plans: Custom pricing
 
 **What it does:**
 IPRally uses advanced graph and technical analysis tools to map deep relationships between patents. It is designed for legal professionals who need detailed technical and legal insights.
 
 **Differentiating factor:**
-Our system lets any user describe an idea in simple terms and get relevant results without needing specialized patent or legal knowledge; IPRally assumes users already know patent terminology.
+Our system lets any user describe an idea in simple terms and get relevant results without needing specialized patent or legal knowledge; unlike IPRally, which assumes users already know patent terminology.
 
 ---
 
-### Application 3: PQAI (Patent Query AI)
+### Application 3: [PQAI](https://search.projectpq.ai/) (Patent Query AI)
 
 **Provider Company:** Open-source project led by Sam Zellner and open-source community contributors
 
