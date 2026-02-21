@@ -85,7 +85,7 @@ After processing the information, the system presents to the user a reduced set 
 
 ## 7. Competitor Analysis
 
-### Application 1: [Lens.org](http://lens.org/) (The Lens)
+### Application 1: [Lens.org](http://lens.org/)
 
 **Provider Company:** Cambia Information (non-profit organization based in Australia)
 
@@ -102,7 +102,7 @@ Our solution automatically groups and filters results by meaning, making it easi
 
 ---
 
-### Application 2: (https://www.iprally.com/) IPRally
+### Application 2: [IPRally.com](https://www.iprally.com/)
 
 **Provider Company:** IPRally Technologies Oy (technology startup based in Helsinki, Finland)
 
