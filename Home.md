@@ -102,7 +102,7 @@ Our solution automatically groups and filters results by meaning, making it easi
 
 ---
 
-### Application 2: [IPRally.com](https://www.iprally.com/) IPRally
+### Application 2: (https://www.iprally.com/) IPRally
 
 **Provider Company:** IPRally Technologies Oy (technology startup based in Helsinki, Finland)
 
@@ -154,11 +154,11 @@ Through this solution, it is expected that, by means of the app, users will be a
 
 | ID | Nombre | Descripción |
 |---|---|---|
-| NFR-1  | Interoperability | The system must be able to integrate with different external patent databases through standard interfaces. |
-| NFR-2  | Secure Access to Patent Data | All communication between the web platform and external patent databases (such as USPTO or EPO) must use secure protocols to ensure data integrity and confidentiality. |
-| NFR-3  | Semantic Analysis Performance | The system must process a conceptual product or project description and return a reduced set of semantically relevant patents within an acceptable time, which should not exceed 10 seconds under normal operating conditions. |
-| NFR-4  | Result Interpretability | Patent search results must be presented in a structured way and grouped according to their semantic similarity, allowing users to easily identify morphological or functional overlaps with their project. |
-| NFR-5  | Academic Reproducibility of the Analysis | The system must allow the same analysis to be repeated under the same conditions (same project description and same patent data sources), producing comparable results to support academic evaluation and validation processes. |
+| NFR-1 | Interoperability | The system must be able to integrate with different external patent databases through standard interfaces. |
+| NFR-2 | Secure Access to Patent Data | All communication between the web platform and external patent databases (such as USPTO or EPO) must use secure protocols to ensure data integrity and confidentiality. |
+| NFR-3 | Semantic Analysis Performance | The system must process a conceptual product or project description and return a reduced set of semantically relevant patents within an acceptable time, which should not exceed 10 seconds under normal operating conditions. |
+| NFR-4 | Result Interpretability | Patent search results must be presented in a structured way and grouped according to their semantic similarity, allowing users to easily identify morphological or functional overlaps with their project. |
+| NFR-5 | Academic Reproducibility of the Analysis | The system must allow the same analysis to be repeated under the same conditions (same project description and same patent data sources), producing comparable results to support academic evaluation and validation processes. |
 
 ---
 
