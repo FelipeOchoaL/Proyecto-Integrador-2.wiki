@@ -12,8 +12,8 @@ As a response to this need, the development of a web page capable of automating 
 
 ## 2. Roles
 
-| Nombre | Correo | Rol |
-|---|---|---|
+| Nombre | Correo | Rol | Foto |
+|---|---|---|---|
 | Jean Carlo Ardila Acevedo | jardilaa@eafit.edu.co | Frontend Developer |
 | Felipe Ochoa Lotero | fochoal@eafit.edu.co | Backend Developer |
 | Maria Antonia Muñoz Jimenez | mamunozj@eafit.edu.co | Tester/QA |
