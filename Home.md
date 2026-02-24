@@ -36,9 +36,11 @@ The solution will be used in academic, business, and research environments throu
 
 ## 4. User Interaction Process
 
-The user accesses the web platform and provides a textual description of the product or project through a form available in the interface. Once the information is entered, the software initiates the analysis process through the platform.
+The user accesses the web platform and is presented with a text input form where they can freely describe their product or invention concept, with no format restrictions. Once the description is submitted, the system processes it using semantic analysis and NLP techniques, and an integrated LLM responds confirming the key concepts it identified and the number of relevant patents found. 
+From this point, the interaction becomes iterative: the user can continue refining their search through a conversational interface, asking follow-up questions such as requesting the temporal evolution of patents in that technology, filtering by specific technical characteristics, or requesting patents that include technical diagrams. The LLM responds to each of these requests and updates the results accordingly.
 
-After processing the information, the system presents to the user a reduced set of relevant patents, clustered by their semantic relationships and similarities to the entered description. Finally, the user can manually review the results, explore the information associated with each patent, and use these results to support early decision-making in the design process.
+The results are organized across three main sections, accessible from the navigation menu. In the Patents section, the user finds a prioritized list of patents ordered by semantic similarity, where each entry includes the patent number with a link to the official source, the owning company, publication date, a brief description, and key technical points. In the Analysis section, the user can explore the temporal evolution of patents through charts that show publication trends by year, helping identify whether a market is growing or saturating. Finally, in the Images section, the user can browse a gallery of technical diagrams extracted from the retrieved patents, allowing for a visual comparison of existing solutions.
+Throughout the entire session, the search context is preserved, allowing the user to iterate and reformulate their description without losing previous results.
 
 ---
 
