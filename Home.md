@@ -46,12 +46,11 @@ After processing the information, the system presents to the user a reduced set 
 
 | Término | Definición |
 |---|---|
-| **Patent** | A legal document that protects an invention by granting exclusive rights over its use or exploitation. |
-| **Morphological analysis** | The study of the form and structural characteristics of a product or system. |
-| **Natural Language Processing (NLP)** | A set of computational techniques that enable systems to process and understand human language. |
-| **Clustering** | A technique used to group elements based on similarity. |
-| **Semantics** | The study of meaning and relationships between concepts or texts. |
-| **Automation** | The use of computer systems to execute processes with minimal human intervention. |
+| **Patent** | A legal document granted by a government authority that protects an invention by giving its owner exclusive rights over its use, production, or commercialization for a limited period of time. In this project, patents are the primary objects of analysis, as the system searches and compares them against user descriptions to detect potential conflicts or similarities in early design stages. |
+| **Morphological analysis** | The study of the form and structural characteristics of a product or system. In the context of this project, it is used to identify physical or functional similarities between a new product concept and existing patented inventions, helping detect potential overlaps even when different terminology is used. |
+| **Natural Language Processing (NLP)** | A branch of artificial intelligence that combines linguistics and machine learning to enable systems to process, interpret, and generate human language. In this system, NLP is the core technology that allows users to describe their product in plain text and have the system understand its meaning deeply enough to compare it against existing patents. |
+| **Clustering** | A machine learning technique used to automatically group elements based on their similarity, without prior labeling. In this system, it is applied to organize retrieved patents into meaningful groups based on their semantic relationships, making it easier for users to identify patterns and overlaps with their product description. |
+| **Semantics** | The study of meaning and relationships between concepts or texts. In the context of this system, semantic analysis allows the comparison of a product description with existing patents based on their meaning rather than exact keywords, enabling more accurate and relevant retrieval results. |
 | **Patent Number** | The unique identifier assigned to a specific patent document. It refers to one exact patent. Example: `CN109838351B` identifies one specific patent. |
 | **Patent Code (Classification Code)** | A code that represents a specific technological feature or technical field, not a single patent. It is used to group patents by technical characteristics. Example: `F03D13/25` |
 
