@@ -1,6 +1,8 @@
 ## 1. Descripción del negocio (Grid Eafit)
 
-### 1.1 Descripción del negocio: Generar conocimiento aplicado por medio de investigaciones aplicadas para el desarrollo de productos usando conocimiento científico y de ingeniería considerando las condiciones del mercado, las necesidades de la industria y el contexto macroeconómico y legal.
+### 1.1 Descripción del negocio: 
+
+Generar conocimiento aplicado por medio de investigaciones aplicadas para el desarrollo de productos usando conocimiento científico y de ingeniería considerando las condiciones del mercado, las necesidades de la industria y el contexto macroeconómico y legal.
  
 * Misión: Somos una comunidad de conocimientos y saberes aplicados para la solución de problemas, en conexión con las organizaciones, que genera valor y desarrollo sostenible.
  
