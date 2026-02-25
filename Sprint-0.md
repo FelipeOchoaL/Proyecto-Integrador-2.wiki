@@ -1,7 +1,3 @@
-# Sprint 0
-
----
-
 ## 1. Problem Description
 
 In design and engineering projects, one of the main risks in product development is investing time and resources in ideas or solutions that are already protected by patents. Currently, patent search and retrieval are carried out mostly manually, relying on keywords and technical classifications, which can be slow and incomplete. In many cases, this type of search produces results that are too broad, forcing the manual review of an unmanageable volume of patents, even when specific technical characteristics are being sought.
