@@ -99,9 +99,36 @@ Los endpoints se implementan utilizando **funciones asíncronas** para mejorar e
 @router.get("/users/{user_id}")
 async def get_user(user_id: int):
     return await service.get_user(user_id)
+```
 
 **Las variables de entorno**
 Las variables de configuración del sistema se definen utilizando SCREAMING_SNAKE_CASE.
 DATABASE_URL
 SECRET_KEY
 API_VERSION
+
+# 2. Frontend
+
+El frontend del proyecto utiliza TypeScript, el cual posee convenciones de nombramiento ampliamente adoptadas por la comunidad JavaScript y recomendadas por documentación oficial.
+
+Estas convenciones buscan mantener el código consistente, tipado y fácil de comprender.
+
+### Reglas principales
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Elemento | Convención | Ejemplo
+-- | -- | --
+Variables | camelCase | userName
+Funciones | camelCase | getUserData()
+Métodos | camelCase | fetchUsers()
+Clases | PascalCase | UserService
+Interfaces | PascalCase | User
+Types | PascalCase | UserResponse
+Enums | PascalCase | UserRole
+Constantes | UPPER_CASE | MAX_RETRIES
+Archivos | camelCase | userService.ts
+
+</body></html><!--EndFragment-->
+</body>
+</html>
