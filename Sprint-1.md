@@ -175,6 +175,7 @@ https://www.totaltypescript.com/tips/how-to-name-your-types
 
 Microsoft. TypeScript Handbook.
 https://www.typescriptlang.org/docs/
+
 ---
 
 # Análisis estático de código
