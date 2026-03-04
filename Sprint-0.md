@@ -158,6 +158,8 @@ Through this solution, it is expected that, by means of the app, users will be a
 | NFR 5 | Academic Reproducibility of the Analysis | The system must allow the same analysis to be repeated under the same conditions (same project description and same patent data sources), producing comparable results to support academic evaluation and validation processes. |
 
 ---
+![WhatsApp Image 2026-03-04 at 6 53 22 AM](https://github.com/user-attachments/assets/b6bd1dfb-fc1a-4d50-ad63-8add03646aa3)
+---
 
 ### Component Description
 
