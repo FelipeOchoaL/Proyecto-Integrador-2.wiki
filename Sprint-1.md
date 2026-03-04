@@ -33,3 +33,75 @@ The market can be segmented into three main groups based on their context and le
 ### 2.3 Target Customers
 
 The primary target user is a designer, engineer, entrepreneur, or researcher who is developing a product or invention in its conceptual phase and needs to quickly evaluate whether similar patents already exist. This user values simplicity and speed over technical depth, does not necessarily have patent or legal expertise, and needs results that are easy to interpret without having to manually review hundreds of documents. They expect a conversational, intuitive experience that guides them through the search process and presents results in a visually organized and actionable way.
+
+---
+# Calidad del software
+
+## Estándares de Nombramiento
+
+El proyecto adopta estándares de nombramiento claros y consistentes con el objetivo de mejorar la **legibilidad, mantenibilidad y escalabilidad del código**.  
+Se utilizan convenciones ampliamente reconocidas por la comunidad para cada tecnología empleada en el sistema.
+
+El backend sigue las convenciones de **Python (PEP 8)** y las buenas prácticas de **FastAPI**, mientras que el frontend sigue las convenciones recomendadas para **TypeScript**.
+
+---
+
+# 1. Backend
+
+El backend del proyecto está desarrollado en **Python utilizando FastAPI**.  
+Por esta razón, se aplican los estándares definidos en **PEP 8** junto con las convenciones de desarrollo utilizadas en proyectos de **APIs REST con FastAPI**.
+
+## 1.1 Convenciones de Python (PEP 8)
+
+La guía **PEP 8** define las convenciones oficiales de estilo para el lenguaje Python.  
+Estas convenciones buscan mejorar la legibilidad del código y facilitar la colaboración entre desarrolladores.
+
+### Reglas principales
+
+| Elemento | Convención | Ejemplo |
+|--------|--------|--------|
+| Variables | snake_case | `user_name` |
+| Funciones | snake_case | `calculate_total()` |
+| Métodos | snake_case | `get_user()` |
+| Clases | PascalCase | `UserService` |
+| Constantes | UPPER_CASE | `MAX_BUFFER` |
+| Módulos | snake_case o minúsculas | `database.py` |
+
+### Convenciones adicionales
+
+- Los atributos o métodos **internos** utilizan un guion bajo `_`.
+- Para evitar colisiones de nombres se puede usar **doble guion bajo `__`**.
+- Los módulos deben tener **nombres cortos y descriptivos**.
+
+---
+
+## 1.2 Convenciones en FastAPI
+
+FastAPI adopta las convenciones de Python y añade buenas prácticas específicas para el desarrollo de **APIs REST modernas**.
+
+### Reglas principales
+
+| Elemento | Convención | Ejemplo |
+|--------|--------|--------|
+| Archivos | snake_case | `users_router.py` |
+| Directorios | snake_case | `services/`, `schemas/` |
+| Variables | snake_case | `user_id` |
+| Funciones | snake_case | `get_user()` |
+| Clases (Pydantic) | PascalCase | `UserCreate`, `ItemResponse` |
+| Endpoints | sustantivos en plural | `/api/v1/users/` |
+| Parámetros | snake_case | `item_id` |
+
+### Uso de funciones asíncronas
+
+Los endpoints se implementan utilizando **funciones asíncronas** para mejorar el rendimiento del sistema.
+
+```python
+@router.get("/users/{user_id}")
+async def get_user(user_id: int):
+    return await service.get_user(user_id)
+
+**Las variables de entorno**
+Las variables de configuración del sistema se definen utilizando SCREAMING_SNAKE_CASE.
+DATABASE_URL
+SECRET_KEY
+API_VERSION
