@@ -113,22 +113,65 @@ El frontend del proyecto utiliza TypeScript, el cual posee convenciones de nombr
 
 Estas convenciones buscan mantener el código consistente, tipado y fácil de comprender.
 
-### Reglas principales
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Elemento | Convención | Ejemplo
--- | -- | --
-Variables | camelCase | userName
-Funciones | camelCase | getUserData()
-Métodos | camelCase | fetchUsers()
-Clases | PascalCase | UserService
-Interfaces | PascalCase | User
-Types | PascalCase | UserResponse
-Enums | PascalCase | UserRole
-Constantes | UPPER_CASE | MAX_RETRIES
-Archivos | camelCase | userService.ts
+## 2.1 Convenciones de TypeScript
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+### Reglas principales
+
+| Elemento | Convención | Ejemplo |
+|----------|-----------|---------|
+| Variables | camelCase | `userName` |
+| Funciones | camelCase | `getUserData()` |
+| Métodos | camelCase | `fetchUsers()` |
+| Clases | PascalCase | `UserService` |
+| Interfaces | PascalCase | `User` |
+| Types | PascalCase | `UserResponse` |
+| Enums | PascalCase | `UserRole` |
+| Constantes | UPPER_CASE | `MAX_RETRIES` |
+| Archivos | camelCase | `userService.ts` |
+
+Convenciones adicionales
+
+No se utiliza el prefijo I para interfaces.
+
+Correcto:
+```TypeScript
+interface User {
+  id: number
+  name: string
+}
+```
+Incorrecto:
+```TypeScript
+interface IUser {
+  id: number
+}
+```
+Los booleanos deben usar prefijos semánticos:
+
+Ejemplos:
+isValid
+hasPermission
+shouldUpdate
+
+Los genéricos utilizan la letra `T` o nombres descriptivos.
+
+Ejemplo:
+TValue
+TResponse
+
+## Referencias
+
+Python Software Foundation. (2001). PEP 8 – Style Guide for Python Code.
+https://peps.python.org/pep-0008/
+
+FastAPI Documentation.
+https://fastapi.tiangolo.com/
+
+Amazon Web Services. TypeScript Coding Guidelines.
+https://docs.aws.amazon.com/
+
+Total TypeScript. How to name your types.
+https://www.totaltypescript.com/tips/how-to-name-your-types
+
+Microsoft. TypeScript Handbook.
+https://www.typescriptlang.org/docs/
