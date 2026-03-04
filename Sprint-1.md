@@ -175,3 +175,37 @@ https://www.totaltypescript.com/tips/how-to-name-your-types
 
 Microsoft. TypeScript Handbook.
 https://www.typescriptlang.org/docs/
+---
+
+# Análisis estático de código
+
+El proyecto utiliza herramientas de análisis estático de código para mejorar la calidad, consistencia y mantenibilidad del software.
+
+Estas herramientas permiten detectar errores tempranamente, asegurar el cumplimiento de estándares de nombramiento y aplicar formateo automático del código.
+
+## Backend
+
+El backend utiliza las siguientes herramientas:
+
+- Ruff
+- MyPy
+
+Ruff permite detectar errores de estilo, problemas de código y aplicar corrección automática siguiendo las convenciones de Python definidas en PEP 8.
+
+MyPy se utiliza para realizar verificación estática de tipos en Python.
+
+## Frontend
+
+El frontend utiliza:
+
+- ESLint
+
+ESLint analiza el código TypeScript para detectar errores y aplicar reglas de estilo.
+
+## Beneficios
+
+- Cumplimiento automático de estándares de código
+- Detección temprana de errores
+- Código más consistente
+- Reducción de errores humanos
+- Mejora de la mantenibilidad del sistema
