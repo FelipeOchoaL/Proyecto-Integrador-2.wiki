@@ -227,6 +227,7 @@ As mentioned above, unlike conventional search tools, PatentScope does not requi
 - Session context persistence: the search history is retained throughout the session, allowing you to iterate and reformulate the description without losing previous results.
 
 *How does it solve the customer's problem?*
+
 The user already has a certain level of technical expertise and, over time, becomes familiar with patent codes and classifications. However, the search process remains slow and scattered: it involves making multiple queries in different databases, manually reviewing dozens of documents, and comparing results without a unified view. PatentScope solves this problem by centralizing and accelerating this workflow. Users describe their idea once and immediately obtain a consolidated and semantically ordered view of what is already patented in their area of development, with integrated temporal and visual analysis tools. This allows them to quickly detect similar patents, identify innovation niches, and make informed decisions before committing resources to more advanced stages of design.
 
 ### 3.2 Value proposition
@@ -240,4 +241,5 @@ PatentScope offers a faster, more integrated, and semantically rich way to explo
 - Continuous iteration without loss of context: the session retains the search history, making it easy to explore variants of the same idea in a fluid and comparative way.
 
 *Advantage over existing tools:* 
+
 We offer an intuitive and visual experience. Unlike Lens.org, IPRally, or PQAI, which offer keyword search, graphs, or semantic analysis in isolation, PatentScope integrates semantic analysis, clustering, conversation, and visualization into a single, coherent, and user-friendly experience. In addition, PatentScope allows this evaluation to be performed without requiring prior legal or specialized technical knowledge.
