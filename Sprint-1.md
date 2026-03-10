@@ -210,3 +210,34 @@ ESLint analiza el código TypeScript para detectar errores y aplicar reglas de e
 - Código más consistente
 - Reducción de errores humanos
 - Mejora de la mantenibilidad del sistema
+
+---
+
+## 3. Product or Service
+
+### 3.1 Product/Service description
+As mentioned above, unlike conventional search tools, PatentScope does not require users to formulate queries using CPC/IPC codes or specific legal terms: simply describe the idea freely in natural language and the system will identify the key concepts, retrieve relevant patents, and organize the results in a prioritized and visually accessible way.
+
+*Key features:*
+- Natural language search: users describe their concept without format restrictions, and the system applies semantic analysis and NLP to interpret their intent and retrieve relevant patents.
+- Iterative conversational interface: an integrated LLM confirms the concepts identified, reports the number of patents found, and allows the search to be refined through follow-up questions, for example, filtering by technical characteristics, requesting temporal evolution, or requesting patents with diagrams.
+- Patents section: list prioritized by semantic similarity with patent number, owner company, publication date, summary description, and key technical points, each linked to its official source.
+- Analysis section: time evolution graphs showing publication trends by year, allowing identification of whether a technology market is growing or saturated.
+- Images Section: gallery of technical diagrams extracted from the patents retrieved, facilitating visual comparison of existing solutions.
+- Session context persistence: the search history is retained throughout the session, allowing you to iterate and reformulate the description without losing previous results.
+
+*How does it solve the customer's problem?*
+The user already has a certain level of technical expertise and, over time, becomes familiar with patent codes and classifications. However, the search process remains slow and scattered: it involves making multiple queries in different databases, manually reviewing dozens of documents, and comparing results without a unified view. PatentScope solves this problem by centralizing and accelerating this workflow. Users describe their idea once and immediately obtain a consolidated and semantically ordered view of what is already patented in their area of development, with integrated temporal and visual analysis tools. This allows them to quickly detect similar patents, identify innovation niches, and make informed decisions before committing resources to more advanced stages of design.
+
+### 3.2 Value proposition
+PatentScope offers a faster, more integrated, and semantically rich way to explore existing patents related to your idea, eliminating technical, legal, and time barriers and the friction of the search process that limit the user, without replacing their technical criteria.
+
+*Key benefits for the customer:*
+- Speed in initial exploration: what previously required multiple queries in different databases and manual review is condensed into a single interaction, significantly reducing search time.
+- Guided search without sacrificing technical control: users can describe their idea in natural language for a broad initial search and then refine the results with specific technical criteria (design features, date ranges, diagram types) through the conversational interface.
+- Integrated view of patent status: the combination of a prioritized list, time evolution graphs, and a gallery of technical diagrams on a single platform allows users to better understand the patent landscape without changing tools.
+- More informed decisions in the early stages: by identifying similar patents in the conceptual phase, the team can pivot, differentiate their solution, or reinforce the novelty of the design before investing in development.
+- Continuous iteration without loss of context: the session retains the search history, making it easy to explore variants of the same idea in a fluid and comparative way.
+
+*Advantage over existing tools:* 
+We offer an intuitive and visual experience. Unlike Lens.org, IPRally, or PQAI, which offer keyword search, graphs, or semantic analysis in isolation, PatentScope integrates semantic analysis, clustering, conversation, and visualization into a single, coherent, and user-friendly experience. In addition, PatentScope allows this evaluation to be performed without requiring prior legal or specialized technical knowledge.
