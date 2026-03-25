@@ -349,6 +349,9 @@ After applying the fix, `npx eslint .` reports no errors:
 ![WhatsApp Image 2026-03-25 at 1 35 49 PM](https://github.com/user-attachments/assets/bf0788b3-4b42-426b-a92f-74bbb1cf8bdf)
 ---
 # Runing Ruff
+result after errors:
+<img width="1053" height="128" alt="image" src="https://github.com/user-attachments/assets/e2542893-50b8-43b0-b4bb-e41ed968b3ae" />
+
 
 
 ---
