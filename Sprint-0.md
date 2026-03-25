@@ -13,7 +13,7 @@ As a response to this need, the development of a web page capable of automating 
 | Jean Carlo Ardila Acevedo | jardilaa@eafit.edu.co | Frontend Developer |
 | Felipe Ochoa Lotero | fochoal@eafit.edu.co | Backend Developer |
 | Maria Antonia Muñoz Jimenez | mamunozj@eafit.edu.co | Tester/QA |
-| Esteban Villa Parra | evillap1@eafit.edu.co | User Experience | <img width="150" height="150" alt="image" src="https://github.com/user-attachments/assets/bca354d3-07e1-413a-9206-19a65d320760" />
+| Esteban Villa Parra | evillap1@eafit.edu.co | User Experience | <img width="150" height="150" alt="image" src="https://github.com/user-attachments/assets/7a380e87-551f-42d4-bba3-bd8b4d2f56b7" />
 | Juan Jose Restrepo Hernandez | jjrestreph@eafit.edu.co | Analyst/Scrum master | <img width="150" height="150" alt="image" src="https://github.com/user-attachments/assets/4fa922ca-8979-435c-ba9a-deb053f8fb10" />
 
 ---
