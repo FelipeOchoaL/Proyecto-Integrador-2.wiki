@@ -11,7 +11,6 @@ As a response to this need, the development of a web page capable of automating 
 | Nombre | Correo | Rol | Foto |
 |---|---|---|---|
 | Jean Carlo Ardila Acevedo | jardilaa@eafit.edu.co | Frontend Developer | 
-<img width="896" height="1080" alt="image" src="https://github.com/user-attachments/assets/d15c7d42-7dbf-4efd-9b11-ba12115d35d8" />
 | Felipe Ochoa Lotero | fochoal@eafit.edu.co | Backend Developer |
 | Maria Antonia Muñoz Jimenez | mamunozj@eafit.edu.co | Tester/QA | <img width="150" height="150" src="https://github.com/user-attachments/assets/13eaee32-243e-4f77-a85e-e35e0fd95b0a" />
 | Esteban Villa Parra | evillap1@eafit.edu.co | User Experience | <img width="150" height="150" alt="image" src="https://github.com/user-attachments/assets/7a380e87-551f-42d4-bba3-bd8b4d2f56b7" />
