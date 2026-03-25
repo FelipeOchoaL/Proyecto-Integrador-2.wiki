@@ -35,65 +35,65 @@ The market can be segmented into three main groups based on their context and le
 The primary target user is a designer, engineer, entrepreneur, or researcher who is developing a product or invention in its conceptual phase and needs to quickly evaluate whether similar patents already exist. This user values simplicity and speed over technical depth, does not necessarily have patent or legal expertise, and needs results that are easy to interpret without having to manually review hundreds of documents. They expect a conversational, intuitive experience that guides them through the search process and presents results in a visually organized and actionable way.
 
 ---
-# Calidad del software
+# Software Quality
 
-## Estándares de Nombramiento
+## Naming Standards
 
-El proyecto adopta estándares de nombramiento claros y consistentes con el objetivo de mejorar la **legibilidad, mantenibilidad y escalabilidad del código**.  
-Se utilizan convenciones ampliamente reconocidas por la comunidad para cada tecnología empleada en el sistema.
+The project adopts clear and consistent naming standards in order to improve **code readability, maintainability, and scalability**.  
+Widely recognized conventions from the developer community are used for each technology implemented in the system.
 
-El backend sigue las convenciones de **Python (PEP 8)** y las buenas prácticas de **FastAPI**, mientras que el frontend sigue las convenciones recomendadas para **TypeScript**.
+The backend follows **Python (PEP 8)** conventions and **FastAPI** best practices, while the frontend follows the recommended conventions for **TypeScript**.
 
 ---
 
 # 1. Backend
 
-El backend del proyecto está desarrollado en **Python utilizando FastAPI**.  
-Por esta razón, se aplican los estándares definidos en **PEP 8** junto con las convenciones de desarrollo utilizadas en proyectos de **APIs REST con FastAPI**.
+The backend of the project is developed using **Python with FastAPI**.  
+For this reason, the standards defined in **PEP 8** are applied together with development conventions commonly used in **FastAPI REST API projects**.
 
-## 1.1 Convenciones de Python (PEP 8)
+## 1.1 Python Conventions (PEP 8)
 
-La guía **PEP 8** define las convenciones oficiales de estilo para el lenguaje Python.  
-Estas convenciones buscan mejorar la legibilidad del código y facilitar la colaboración entre desarrolladores.
+The **PEP 8** guide defines the official style conventions for the Python language.  
+These conventions aim to improve code readability and facilitate collaboration between developers.
 
-### Reglas principales
+### Main Rules
 
-| Elemento | Convención | Ejemplo |
+| Element | Convention | Example |
 |--------|--------|--------|
 | Variables | snake_case | `user_name` |
-| Funciones | snake_case | `calculate_total()` |
-| Métodos | snake_case | `get_user()` |
-| Clases | PascalCase | `UserService` |
-| Constantes | UPPER_CASE | `MAX_BUFFER` |
-| Módulos | snake_case o minúsculas | `database.py` |
+| Functions | snake_case | `calculate_total()` |
+| Methods | snake_case | `get_user()` |
+| Classes | PascalCase | `UserService` |
+| Constants | UPPER_CASE | `MAX_BUFFER` |
+| Modules | snake_case or lowercase | `database.py` |
 
-### Convenciones adicionales
+### Additional Conventions
 
-- Los atributos o métodos **internos** utilizan un guion bajo `_`.
-- Para evitar colisiones de nombres se puede usar **doble guion bajo `__`**.
-- Los módulos deben tener **nombres cortos y descriptivos**.
+- **Internal** attributes or methods use a single underscore `_`.
+- To avoid name collisions, a **double underscore `__`** can be used.
+- Modules should have **short and descriptive names**.
 
 ---
 
-## 1.2 Convenciones en FastAPI
+## 1.2 FastAPI Conventions
 
-FastAPI adopta las convenciones de Python y añade buenas prácticas específicas para el desarrollo de **APIs REST modernas**.
+FastAPI follows Python conventions and adds best practices for developing **modern REST APIs**.
 
-### Reglas principales
+### Main Rules
 
-| Elemento | Convención | Ejemplo |
+| Element | Convention | Example |
 |--------|--------|--------|
-| Archivos | snake_case | `users_router.py` |
-| Directorios | snake_case | `services/`, `schemas/` |
+| Files | snake_case | `users_router.py` |
+| Directories | snake_case | `services/`, `schemas/` |
 | Variables | snake_case | `user_id` |
-| Funciones | snake_case | `get_user()` |
-| Clases (Pydantic) | PascalCase | `UserCreate`, `ItemResponse` |
-| Endpoints | sustantivos en plural | `/api/v1/users/` |
-| Parámetros | snake_case | `item_id` |
+| Functions | snake_case | `get_user()` |
+| Classes (Pydantic) | PascalCase | `UserCreate`, `ItemResponse` |
+| Endpoints | plural nouns | `/api/v1/users/` |
+| Parameters | snake_case | `item_id` |
 
-### Uso de funciones asíncronas
+### Use of Asynchronous Functions
 
-Los endpoints se implementan utilizando **funciones asíncronas** para mejorar el rendimiento del sistema.
+Endpoints are implemented using **asynchronous functions** to improve system performance.
 
 ```python
 @router.get("/users/{user_id}")
@@ -101,65 +101,85 @@ async def get_user(user_id: int):
     return await service.get_user(user_id)
 ```
 
-**Las variables de entorno**
-Las variables de configuración del sistema se definen utilizando SCREAMING_SNAKE_CASE.
+### Environment Variables
+
+System configuration variables are defined using **SCREAMING_SNAKE_CASE**.
+
+Examples:
+
+```
 DATABASE_URL
 SECRET_KEY
 API_VERSION
+```
+
+---
 
 # 2. Frontend
 
-El frontend del proyecto utiliza TypeScript, el cual posee convenciones de nombramiento ampliamente adoptadas por la comunidad JavaScript y recomendadas por documentación oficial.
+The frontend of the project uses **TypeScript**, which has naming conventions widely adopted by the JavaScript community and recommended in official documentation.
 
-Estas convenciones buscan mantener el código consistente, tipado y fácil de comprender.
+These conventions help keep the code **consistent, strongly typed, and easy to understand**.
 
-## 2.1 Convenciones de TypeScript
+## 2.1 TypeScript Conventions
 
-### Reglas principales
+### Main Rules
 
-| Elemento | Convención | Ejemplo |
+| Element | Convention | Example |
 |----------|-----------|---------|
 | Variables | camelCase | `userName` |
-| Funciones | camelCase | `getUserData()` |
-| Métodos | camelCase | `fetchUsers()` |
-| Clases | PascalCase | `UserService` |
+| Functions | camelCase | `getUserData()` |
+| Methods | camelCase | `fetchUsers()` |
+| Classes | PascalCase | `UserService` |
 | Interfaces | PascalCase | `User` |
 | Types | PascalCase | `UserResponse` |
 | Enums | PascalCase | `UserRole` |
-| Constantes | UPPER_CASE | `MAX_RETRIES` |
-| Archivos | camelCase | `userService.ts` |
+| Constants | UPPER_CASE | `MAX_RETRIES` |
+| Files | camelCase | `userService.ts` |
 
-Convenciones adicionales
+### Additional Conventions
 
-No se utiliza el prefijo I para interfaces.
+Interfaces **do not use the prefix `I`**.
 
-Correcto:
-```TypeScript
+Correct:
+
+```typescript
 interface User {
   id: number
   name: string
 }
 ```
-Incorrecto:
-```TypeScript
+
+Incorrect:
+
+```typescript
 interface IUser {
   id: number
 }
 ```
-Los booleanos deben usar prefijos semánticos:
 
-Ejemplos:
+Boolean variables should use **semantic prefixes**.
+
+Examples:
+
+```
 isValid
 hasPermission
 shouldUpdate
+```
 
-Los genéricos utilizan la letra `T` o nombres descriptivos.
+Generics use the letter `T` or descriptive names.
 
-Ejemplo:
+Examples:
+
+```
 TValue
 TResponse
+```
 
-## Referencias
+---
+
+## References
 
 Python Software Foundation. (2001). PEP 8 – Style Guide for Python Code.
 https://peps.python.org/pep-0008/
