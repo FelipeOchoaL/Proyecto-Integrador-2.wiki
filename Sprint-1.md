@@ -178,38 +178,176 @@ https://www.typescriptlang.org/docs/
 
 ---
 
-# Análisis estático de código
+# Static Code Analysis Tools
 
-El proyecto utiliza herramientas de análisis estático de código para mejorar la calidad, consistencia y mantenibilidad del software.
+## Frontend: ESLint
 
-Estas herramientas permiten detectar errores tempranamente, asegurar el cumplimiento de estándares de nombramiento y aplicar formateo automático del código.
+**Frontend technology:** Next.js (React) with TypeScript
 
-## Backend
+### Why ESLint?
 
-El backend utiliza las siguientes herramientas:
+- It is the **de facto standard** for static analysis in the JavaScript/TypeScript ecosystem. No alternative matches its level of adoption and maturity.
+- Next.js includes **official integration** with ESLint through `eslint-config-next`, which comes preconfigured when creating a project with `create-next-app`.
+- The `core-web-vitals` configuration includes rules specific to web performance (accessibility, React best practices, correct hydration, proper usage of `next/image`, `next/link`, etc.).
+- The `typescript` configuration adds typing rules that complement the TypeScript compiler.
+- It has an extensive plugin ecosystem (React, JSX accessibility, import ordering, etc.).
+- The official VSCode/Cursor extension provides real-time feedback within the editor.
 
-- Ruff
-- MyPy
+### Configuration used
 
-Ruff permite detectar errores de estilo, problemas de código y aplicar corrección automática siguiendo las convenciones de Python definidas en PEP 8.
+| Preset | Purpose |
+|---|---|
+| `eslint-config-next/core-web-vitals` | Performance rules and best practices specific to Next.js and React |
+| `eslint-config-next/typescript` | Typing rules and TypeScript conventions |
 
-MyPy se utiliza para realizar verificación estática de tipos en Python.
+### Usage
 
-## Frontend
+```bash
+# Detect errors
+npx eslint .
 
-El frontend utiliza:
+# Detect and auto-fix
+npx eslint . --fix
+```
 
-- ESLint
+---
 
-ESLint analiza el código TypeScript para detectar errores y aplicar reglas de estilo.
+## Backend: Ruff
 
-## Beneficios
+**Backend technology:** Python 3.12 with FastAPI
 
-- Cumplimiento automático de estándares de código
-- Detección temprana de errores
-- Código más consistente
-- Reducción de errores humanos
-- Mejora de la mantenibilidad del sistema
+### Why Ruff?
+
+- It is an **all-in-one** linter and formatter for Python, written in Rust. It replaces multiple tools that were traditionally used separately: flake8 (linting), isort (import sorting), pycodestyle (PEP 8 style), pyupgrade (syntax modernization), and black (formatting).
+- It is **10x to 100x faster** than traditional Python alternatives thanks to its Rust implementation, improving developer experience and reducing CI/CD times.
+- It unifies configuration in a single file (`ruff.toml`), simplifying maintenance compared to managing separate files for flake8, isort, black, etc.
+- It is **compatible with the rules of the tools it replaces**, making migration from existing configurations straightforward.
+- It has an official VSCode/Cursor extension (Ruff by Astral) that provides real-time feedback and format-on-save.
+- It is the fastest-growing linter in the Python ecosystem, backed by Astral (the same company behind `uv`).
+
+### Configured rules
+
+| Code | Origin | Purpose |
+|---|---|---|
+| `E` | pycodestyle (errors) | Style errors according to PEP 8 |
+| `W` | pycodestyle (warnings) | Style warnings according to PEP 8 |
+| `F` | pyflakes | Logical errors (unused imports, undefined variables, etc.) |
+| `I` | isort | Correct import sorting and grouping |
+| `N` | pep8-naming | Naming conventions (snake_case for functions, PascalCase for classes, etc.) |
+| `UP` | pyupgrade | Syntax modernization for Python 3.12+ (removes obsolete patterns) |
+
+### General parameters
+
+| Parameter | Value | Justification |
+|---|---|---|
+| `line-length` | 100 | Character limit per line. 100 is a practical balance between readability and modern screen usage |
+| `target-version` | `py312` | Allows Ruff to suggest modern syntax available in Python 3.12 |
+
+### Usage
+
+```bash
+# Detect errors
+`ruff check project/backend/`
+
+# Detect and auto-fix
+`ruff check --fix project/backend/`
+
+# Format code 
+`ruff format project/backend/`
+```
+
+---
+
+## Alternatives considered (Backend)
+
+| Criteria | Ruff (chosen) | Pylint | flake8 + isort + black |
+|---|---|---|---|
+| Speed | Very fast (Rust) | Slow | Moderate |
+| Configuration | Single file | Single file but verbose | Multiple files |
+| Coverage | Linting + formatting | Linting only | Requires 3 tools |
+| Autofix | Yes | Limited | Partial (black formats, flake8 does not fix) |
+| Maintenance | Single dependency | One dependency + plugins | Three+ dependencies |
+
+---
+
+## Editor integration (VSCode / Cursor)
+
+| Tool | Extension | Author |
+|---|---|---|
+| ESLint | [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) | Microsoft |
+| Ruff | [Ruff](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff) | Astral |
+
+Both extensions display errors in real time directly in the editor and support auto-fix on save.
+
+# Result of our code:
+- running the Eslint
+![WhatsApp Image 2026-03-25 at 1 35 35 PM](https://github.com/user-attachments/assets/b9c3f1ac-62c1-44ac-b469-cc74f9ef5a45)
+# ESLint Fix: SearchBar.tsx — setState inside useEffect
+
+## The Error
+
+When running `npx eslint .`, the following error was reported in `SearchBar.tsx` at line 12:
+
+```
+error  Calling setState synchronously within an effect can trigger cascading renders
+       react-hooks/set-state-in-effect
+```
+
+The rule comes from `eslint-config-next` (React Hooks rules).
+
+## Root Cause
+
+The code was using a `useEffect` to synchronize local state with `searchParams`:
+
+```tsx
+useEffect(() => {
+  setQuery(searchParams.get("q") ?? "");
+}, [searchParams]);
+```
+
+The pattern was: "whenever `searchParams` changes, sync the `query` state". ESLint flags this as an anti-pattern in React because it causes **cascading renders**:
+
+1. `searchParams` changes → React re-renders the component
+2. The `useEffect` fires → calls `setQuery`
+3. `setQuery` triggers **another** render (cascading render)
+
+The code was using an effect to derive state from props, which is exactly the case React documents as [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes).
+
+## Solution
+
+The fix involved two changes:
+
+### 1. Remove the useEffect from SearchBar.tsx
+
+The `useEffect` and the `useEffect` import were removed entirely. The `query` state is now initialized directly from `searchParams`:
+
+```tsx
+const initialQuery = searchParams.get("q") ?? "";
+const [query, setQuery] = useState(initialQuery);
+```
+
+`useState(initialQuery)` already takes the correct value on the first render, so no effect is needed.
+
+### 2. Add a key prop in page.tsx
+
+To ensure the `SearchBar` input resets when the query param changes externally (e.g., when the user navigates with the browser back button), a `key` prop was added in the parent component:
+
+```tsx
+<SearchBar key={query ?? ""} />
+```
+
+When the `key` changes, React unmounts and remounts the `SearchBar` with the new initial value. This avoids the need for a `useEffect` and eliminates the cascading render entirely.
+
+## Result
+
+After applying the fix, `npx eslint .` reports no errors:
+
+```
+✔ All checks passed (0 errors, 0 warnings)
+![WhatsApp Image 2026-03-25 at 1 35 49 PM](https://github.com/user-attachments/assets/bf0788b3-4b42-426b-a92f-74bbb1cf8bdf)
+---
+# Runing Ruff
+
 
 ---
 
