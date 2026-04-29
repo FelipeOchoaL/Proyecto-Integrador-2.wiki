@@ -6,16 +6,25 @@
 4.  [Algorithm 2 — K-Means Clustering (Offline)](#4-algorithm-2--k-means-clustering-offline)
 5.  [How to Run and Test](#5-how-to-run-and-test)
 6.  [Automated Testing Strategy](#6-automated-testing-strategy)
-7.  [Business Case](#7-business-case)
-    * 7.1 Risk Inventory
-    * 7.2 Probability and Impact Matrix
-    * 7.3 RACI Matrix
-    * 7.4 Mitigation Strategies
-    * 7.5 Budget
-        * 7.5.1 Initial Investment (Development Budget)
-        * 7.5.2 Operational Costs
-        * 7.5.3 Budget Summary
-8.  [Repository References](#8-repository-references)
+7.  [User Research Protocol](#7-user-research-protocol)
+    * 7.1 Main Objective
+    * 7.2 Methodology
+    * 7.3 Test Logistics
+    * 7.4 Sample
+    * 7.5 Session Activity Flow
+    * 7.6 Hypotheses, Tasks, and Questions
+    * 7.7 SUS Questionnaire
+8.  [Meetings](#8-product-owner-planning-meetings)
+9.  [Business Case](#9-business-case)
+    * 9.1 Risk Inventory
+    * 9.2 Probability and Impact Matrix
+    * 9.3 RACI Matrix
+    * 9.4 Mitigation Strategies
+    * 9.5 Budget
+        * 9.5.1 Initial Investment (Development Budget)
+        * 9.5.2 Operational Costs
+        * 9.5.3 Budget Summary
+10. [Repository References](#10-repository-references)
 
 ---
 
@@ -133,11 +142,208 @@ Each feature delivered in this sprint has at least two automated tests: one for 
 
 ---
 
-## 7. Business Case
+## 7. User Research Protocol
+
+**Project Name:** Patentologos — Web application for patent search and consultation.
+
+### 7.1 Main Objective
+
+Evaluate the usability of the Patentologos web application to ensure an effective, efficient, and satisfactory experience for end users (researchers, students, and people interested in consulting patent information).
+
+### 7.2 Methodology
+
+A test will be conducted with five users. The session can be held remotely or in person depending on each participant's availability. Each participant will be assigned specific tasks within the application, and metrics of effectiveness, efficiency, and satisfaction will be recorded through direct observation, a stopwatch, and the SUS questionnaire at the end of the session.
+
+**Equipment and tools:**
+
+- 2 computers
+- Stopwatch
+- Video call software with recording (Google Meet or Microsoft Teams) for the remote modality
+- Shared template to record times, errors, observations, and SUS questionnaire responses
+
+### 7.3 Test Logistics
+
+- **Location:**
+  - **Remote:** via video call, with the participant connected from their own computer.
+  - **In person:** in a space agreed upon with the evaluation team (study room, lab, or classroom).
+- **Date:** To be defined.
+- **Time:** To be defined according to each participant's availability.
+
+**Roles and Responsibilities:**
+
+- **1 moderator:** guides the test, reads the scenarios, and gives instructions.
+- **1 observer:** takes notes, times the tasks, and records errors and comments.
+- **5 end users:** participate in the evaluation.
+
+### 7.4 Sample
+
+- 2 students or researchers with prior experience consulting patent databases (Google Patents, Espacenet, USPTO).
+- 2 university students with no prior experience consulting patents.
+- 1 professional from the field of intellectual property or research.
+
+### 7.5 Session Activity Flow
+
+1. **Equipment preparation and technical check.**
+2. **User contextualization:**
+   - Explanation of the purpose of the study.
+   - Clarification that the system is being evaluated, not the user.
+   - General instructions about the test.
+3. **Signing of informed consent.**
+4. **Session execution:**
+   - Task assignment.
+   - Observation and metric recording.
+   - Application of questions during and after the test.
+5. **Application of the SUS questionnaire.**
+6. **Thanks and closing.**
+
+### 7.6 Hypotheses, Tasks, and Questions
+
+#### Hypothesis #1: Effective and efficient basic patent search
+
+If the main search bar is visible and the result hierarchy is clear, users will be able to locate a specific patent without errors and in less than 45 seconds.
+
+**Pre-task questions:**
+
+1. How do you currently search for patent information?
+2. What data do you expect to see when consulting a patent (title, author, date, abstract)?
+
+**Task #1**
+
+*Scenario:* You are a researcher interested in recent innovations on lithium batteries. You want to find a patent related to that topic.
+
+*Instruction:* Use the Patentologos application to search and open the detail of a patent about "lithium batteries".
+
+**Post-task questions:**
+
+1. Did you find the information you expected?
+2. Which information from the result seemed most useful or most confusing?
+
+**Evaluation Criteria:** 4 out of 5 users complete the task correctly. 3 out of 5 users complete it in less than 45 seconds.
+
+---
+
+#### Hypothesis #2: Progressive exploration (list, detail, and return)
+
+If the transition between the result list and the detail view is clear and reversible, users will be able to open the detail of a patent and return to the list without assistance.
+
+**Pre-task questions:**
+
+1. When exploring results in a search engine, do you prefer to see all the information at once or to enter the detail according to your interest?
+
+**Task #2**
+
+*Scenario:* After searching for "lithium batteries", one of the results in the list catches your attention and you want to know its technical details.
+
+*Instruction:* From the results list, open the detail of any patent and then return to the results list.
+
+**Post-task questions:**
+
+1. Did the transition between the list and the detail seem clear to you?
+2. How did you return to the list? Was it hard to figure out how to do it?
+
+**Evaluation Criteria:** 5 out of 5 users open the detail without assistance. 4 out of 5 users complete the task (open detail and return) in less than 30 seconds.
+
+---
+
+#### Hypothesis #3: Search context persistence
+
+If the application keeps the search term when navigating to the patent detail and going back, users will not need to repeat the search and will reduce exploration time.
+
+**Pre-task questions:**
+
+1. When consulting results in search engines and entering a detail, does it bother you to lose the search term when returning?
+
+**Task #3**
+
+*Scenario:* After searching for "lithium batteries", you opened a patent to review its detail. Now you want to return to the results list to see another different patent.
+
+*Instruction:* Return to the results list without retyping the search term and open a second different patent.
+
+**Post-task questions:**
+
+1. Was your search term preserved when you went back?
+2. How natural did the navigation feel?
+
+**Evaluation Criteria:** 5 out of 5 users find the search term preserved when returning. 4 out of 5 users complete the task without retyping the term.
+
+---
+
+#### Hypothesis #4: Access to the official patent source
+
+If the link to the official source is clearly identified within the patent detail, users will be able to access the original document without assistance.
+
+**Pre-task questions:**
+
+1. When consulting a patent, do you need to review the full official document? What would you use it for?
+
+**Task #4**
+
+*Scenario:* You found a patent that interests you and you want to read the full original document in the official database.
+
+*Instruction:* From the patent detail, open the link that leads to the official source.
+
+**Post-task questions:**
+
+1. Did you know which site the link took you to?
+2. Was the link in a visible place or did you have to look for it?
+
+**Evaluation Criteria:** 4 out of 5 users identify the link to the official source without assistance. 4 out of 5 users open the link correctly.
+
+---
+
+#### Hypothesis #5: Perception of key elements
+
+If the search bar and main buttons have a clear visual hierarchy and understandable labels, users will identify them correctly at first glance.
+
+**Task #5**
+
+*Instruction:* Observe the main screen for 10 seconds without clicking. Then answer aloud: which three elements caught your attention first, and what do you think each one does?
+
+**Evaluation Criteria:** 4 out of 5 users mention the search bar within the first three elements perceived. 3 out of 5 users correctly identify the function of the main buttons without having interacted with them.
+
+---
+
+#### Hypothesis #6: Friction-free experience and positive impact
+
+If we optimize the usability and design of the application, users will be able to perform their tasks without discomfort, increasing user satisfaction by 68%.
+
+**Evaluation Criteria:** The satisfaction percentage measured with the SUS questionnaire must be ≥ 68%.
+
+### 7.7 SUS Questionnaire (System Usability Scale) — After the test
+
+Participants will rate each statement on a scale of 1 (Strongly disagree) to 5 (Strongly agree):
+
+1. I would like to use this application frequently.
+2. I found the application unnecessarily complex. *(Reverse)*
+3. I thought the application was easy to use.
+4. I needed help from someone to use the application. *(Reverse)*
+5. The functions of the application were well integrated.
+6. It seemed to me that the application had too much inconsistency. *(Reverse)*
+7. I learned to use the application quickly.
+8. I found the application cumbersome to use. *(Reverse)*
+9. I felt confident using the application.
+10. I needed to learn many new things before being able to use the application. *(Reverse)*
+
+> A SUS score ≥ 68% indicates a positive experience.
+
+---
+
+## 8. Meetings
+
+| Date | Meeting | Recording / Summary |
+|---|---|---|
+| April 15 | Weekly Meeting — Proyecto Integrador | [Open in Microsoft Teams](https://teams.microsoft.com/l/meetingrecap?driveId=b%21m3HBG4S8p0Kd42Ydbx5_zBfcDPty5IRAtPE_JHAx5zXiKD76FEUvS7ff7trGtrXl&driveItemId=01ZMQULODDTHKX65U3JVE3C2HGKO346JLJ&sitePath=https%3A%2F%2Feafit-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fnuribea3_eafit_edu_co%2FIQBjmdV_dptNSbFo5lO3zyVpAaXsomCO0VuC5gsfuRCGtSE&fileUrl=https%3A%2F%2Feafit-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fnuribea3_eafit_edu_co%2FIQBjmdV_dptNSbFo5lO3zyVpAaXsomCO0VuC5gsfuRCGtSE&iCalUid=040000008200E00074C5B7101A82E00807EA040F05F827FDE396DC0100000000000000001000000088E6490FC29B4A4F92B5123058D53E9B&masterICalUid=040000008200E00074C5B7101A82E0080000000005F827FDE396DC0100000000000000001000000088E6490FC29B4A4F92B5123058D53E9B&threadId=19%3Ameeting_Y2EzYWYzMDEtMWQ2YS00MDY5LWI0YTUtZGEwOWE3NjAxMzlm%40thread.v2&organizerId=f519ce4c-618b-4629-97a1-bfe891a8e685&tenantId=99f7b55e-9cbe-467b-8143-919782918afb&callId=e7aae941-bbf1-4ff8-9a67-a917a0e64eee&threadType=Meeting&meetingType=Recurring&subType=RecapSharingLink_RecapChiclet) |
+| April 29 | Weekly Meeting — Proyecto Integrador | [Open in Microsoft Teams](https://teams.microsoft.com/l/meetingrecap?driveId=b%21m3HBG4S8p0Kd42Ydbx5_zBfcDPty5IRAtPE_JHAx5zXiKD76FEUvS7ff7trGtrXl&driveItemId=01ZMQULOG75OVMMV44LVCKTM2AOTLGMO5O&sitePath=https%3A%2F%2Feafit-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fnuribea3_eafit_edu_co%2FIQDf66rGV5xdRKmzQHTWZjuuAaHxpq40YY0XP5ocCdf7phU&fileUrl=https%3A%2F%2Feafit-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fnuribea3_eafit_edu_co%2FIQDf66rGV5xdRKmzQHTWZjuuAaHxpq40YY0XP5ocCdf7phU&iCalUid=040000008200E00074C5B7101A82E00807EA041D05F827FDE396DC0100000000000000001000000088E6490FC29B4A4F92B5123058D53E9B&masterICalUid=040000008200E00074C5B7101A82E0080000000005F827FDE396DC0100000000000000001000000088E6490FC29B4A4F92B5123058D53E9B&threadId=19%3Ameeting_Y2EzYWYzMDEtMWQ2YS00MDY5LWI0YTUtZGEwOWE3NjAxMzlm%40thread.v2&organizerId=f519ce4c-618b-4629-97a1-bfe891a8e685&tenantId=99f7b55e-9cbe-467b-8143-919782918afb&callId=56988275-6fce-41d6-ac5e-6a7c581748e4&threadType=Meeting&meetingType=Recurring&subType=RecapSharingLink_RecapChiclet) |
+
+> **Note:** Access to the recordings requires authentication with an EAFIT institutional account.
+
+---
+
+## 9. Business Case
 
 This section consolidates the business-side artifacts produced for Sprint 2: risk analysis, mitigation plan, and the project's financial projection (budget and operational costs).
 
-### 7.1 Risk Inventory
+### 9.1 Risk Inventory
 
 The following risks have been identified for the development and operation of the project:
 
@@ -151,7 +357,7 @@ The following risks have been identified for the development and operation of th
 | R6 | Loss of secrets (`SUPABASE_KEY`, etc.) | Accidental exposure of credentials in the repository or logs | Unlikely | Critical |
 | R7 | Loss of data in production | Accidental deletion or corruption of the patents table without a recent backup | Unlikely | Catastrophic |
 
-### 7.2 Probability and Impact Matrix
+### 9.2 Probability and Impact Matrix
 
 According to the probability and impact matrix, the risks are classified as follows:
 
@@ -172,7 +378,7 @@ According to the probability and impact matrix, the risks are classified as foll
 * **R3** → Moderate Risk (Very Likely + Moderate)
 * **R4** → Moderate Risk (Possible + Moderate)
 
-### 7.3 RACI Matrix
+### 9.3 RACI Matrix
 
 The RACI matrix establishes the level of involvement of each role in the project's risk management activities:
 
@@ -193,7 +399,7 @@ The RACI matrix establishes the level of involvement of each role in the project
 | 6. Execute corrective actions | I | A | R | R | R | C |
 | 7. Document and report risk status | A | R | I | I | I | I |
 
-### 7.4 Mitigation Strategies
+### 9.4 Mitigation Strategies
 
 **R1 — Supabase paused** (Extreme Risk)
 
@@ -223,11 +429,11 @@ Design the data ingestion component using an adapter pattern, so it can connect 
 
 Implement periodic manual backups (weekly) by exporting the complete dataset with embeddings and clusters to an external file (Google Drive or private repository). With Supabase Pro, enable the daily automatic backups included in the plan.
 
-### 7.5 Budget
+### 9.5 Budget
 
 This subsection contains the financial projection of the project: the initial investment required to bring the product to market, and the recurring operational costs once the product is live.
 
-#### 7.5.1 Initial Investment (Development Budget)
+#### 9.5.1 Initial Investment (Development Budget)
 
 | Item | Unit | Unit Cost | Quantity | Subtotal |
 | --- | --- | --- | --- | --- |
@@ -243,7 +449,7 @@ This subsection contains the financial projection of the project: the initial in
 | **TOTAL** |  |  |  | **10,900,000 COP** |
 
 
-#### 7.5.2 Operational Costs
+#### 9.5.2 Operational Costs
 
 The following four categories describe the recurring expenses required to keep the product running in production.
 
@@ -285,7 +491,7 @@ The following four categories describe the recurring expenses required to keep t
 | Description | — | Increases query capacity or usage according to the license tier |
 | Per unit or client | — | According to each license subscription |
 
-#### 7.5.3 Budget Summary
+#### 9.5.3 Budget Summary
 
 | Concept | Amount |
 | --- | --- |
@@ -296,11 +502,10 @@ The following four categories describe the recurring expenses required to keep t
 
 ---
 
-## 8. Repository References
+## 10. Repository References
 
 | Document | Description |
 |----------|-------------|
 | `[algoritmo.md](http://algoritmo.md)` | Algorithm design and justification (BM25 + Sentence-BERT + K-means). |
 | `[implementacion.md](http://implementacion.md)` | Step-by-step technical guide and SQL verification queries. |
 | `[README.md](http://README.md)` | General project installation and repository architecture. |
-| `[pruebas.md](http://pruebas.md)` | Automated testing strategy and usability protocol. |
