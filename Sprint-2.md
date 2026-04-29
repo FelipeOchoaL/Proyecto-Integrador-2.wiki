@@ -88,6 +88,29 @@ Risk management activity | PO (Grid) | Analyst/SM | Backend Dev | Frontend Dev |
 7. Document and report risk status | A | R | I | I | I | I
 
 
-<p>¿Quieres ajustar algo o seguimos con otra parte de la documentación?</p></body></html>
+## 8. **Risk Inventory and Probability-Impact Matrix**
+
+Code | Risk | Description | Probability | Impact
+-- | -- | -- | -- | --
+R1 | Supabase paused | Supabase's free plan automatically pauses inactive projects, leaving the database inaccessible and the system completely out of service until manually reactivated | Very Likely | Catastrophic
+R2 | Desynchronized embeddings | Adding new patents to Supabase without running the generate_embeddings.py script leaves those patents without an embedding or cluster_id, making them invisible to semantic search and clustering | Very Likely | Critical
+R3 | Patents without English text | Patents exported from PatentPulse with empty title, abstract, or claims fields generate low-quality embeddings that contaminate similarity results and cluster groupings | Very Likely | Moderate
+R4 | Incoherent clusters due to fixed K | The number K of clusters in K-means is manually defined. If the dataset changes in size or thematic composition, that value may produce groupings with no technical meaning for the user | Possible | Moderate
+R5 | Insufficient RAM for the model | The Sentence-BERT model consumes approximately 500 MB of RAM. If the server has limited memory or receives multiple simultaneous queries, it may cause memory errors or excessive response times | Possible | Critical
+R6 | Change in PatentPulse policies | PatentPulse modifies its export limits or removes available fields such as Claims, preventing the system's patent dataset from being updated or expanded | Unlikely | Critical
+R7 | Database loss | Supabase's free plan does not guarantee automatic backups. An error, accidental deletion, or service failure could wipe the entire dataset along with pre-computed embeddings and clusters | Unlikely | Catastrophic
+
+
+<p>According to the probability and impact matrix, the risks are classified as follows:</p>
+<ul>
+<li><strong>R1</strong> → Extreme Risk (Very Likely + Catastrophic)</li>
+<li><strong>R2</strong> → Moderate Risk (Very Likely + Critical)</li>
+<li><strong>R7</strong> → High Risk (Unlikely + Catastrophic)</li>
+<li><strong>R5</strong> → Moderate Risk (Possible + Critical)</li>
+<li><strong>R6</strong> → Moderate Risk (Unlikely + Critical)</li>
+<li><strong>R3</strong> → Moderate Risk (Very Likely + Moderate)</li>
+<li><strong>R4</strong> → Moderate Risk (Possible + Moderate)</li>
+</ul>
+<p>¿Quieres que agregue una columna de estrategia de mitigación?</p></body></html>
 
 
