@@ -112,4 +112,34 @@ According to the probability and impact matrix, the risks are classified as foll
 
 
 
+**Mitigation strategies**
+
+R1 — Supabase paused | Very Likely + Catastrophic
+
+Strategy: Migrate to the Supabase Pro plan (already included in the budget at 80,000 COP/month), which does not pause inactive projects and guarantees continuous availability. As a backup, configure a cron job that pings the DB every 24 hours to keep it active if remaining on the free plan during development.
+
+R2 — Desynchronized embeddings | Very Likely + Critical
+
+Strategy: Automate the execution of generate_embeddings.py through a CI/CD pipeline (GitHub Actions) that is automatically triggered every time new patents are added to the database, eliminating the dependency on manual execution.
+
+R3 — Patents without text in English | Very Likely + Moderate
+
+Strategy: Implement a validation script prior to the embedding generation process that detects and discards records with empty fields (title, abstract, or claims), or marks them for manual review before being included in the search index.
+
+R4 — Incoherent clusters due to fixed K | Possible + Moderate
+
+Strategy: Replace the fixed K with an automatic selection method such as the Elbow Method or the Silhouette Index, which calculate the optimal K dynamically according to the size and composition of the current dataset.
+
+R5 — Insufficient RAM for the model | Possible + Critical
+
+Strategy: Implement embedding caching to avoid recalculating results for frequent queries, and configure a concurrency limit in the backend (FastAPI) to control the number of simultaneous requests. As a backup, scale the Railway server to a plan with more memory if the MVP goes into real use.
+
+R6 — Changes in PatentPulse policies | Unlikely + Critical
+
+Strategy: Design the data ingestion component using an adapter pattern, so it can connect to alternative sources such as Lens.org API or USPTO without modifying the rest of the system. Document the expected data schema to facilitate migration.
+
+R7 — Database loss | Unlikely + Catastrophic
+
+Strategy: Implement periodic manual backups (weekly) by exporting the complete dataset with embeddings and clusters to an external file (Google Drive or private repository). With Supabase Pro, enable the daily automatic backups included in the plan.
+
 
