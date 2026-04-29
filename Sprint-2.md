@@ -351,7 +351,7 @@ The following risks have been identified for the development and operation of th
 | R1 | Supabase paused | Supabase's free plan automatically pauses inactive projects, leaving the database inaccessible and the system completely out of service until manually reactivated | Very Likely | Catastrophic |
 | R2 | Desynchronized embeddings | Adding new patents without regenerating their embeddings makes them invisible to semantic search until the offline pipeline is re-run | Very Likely | Critical |
 | R3 | Slow first request | The first call to the semantic endpoint takes 3–5 s while the model is loaded into memory, degrading the perceived UX on cold starts | Very Likely | Moderate |
-| R4 | Excel ingestion failure | Format changes or duplicate `pn` values in patent exports can break the loading pipeline | Possible | Moderate |
+| R4 | Generic embedding model | The paraphrase-multilingual-MiniLM-L12-v2 model is trained on general text, not patent language — it may misinterpret domain-specific terminology, reducing search accuracy and cluster coherence | Possible | Critical |
 | R5 | Hugging Face / external dependency outage | The Sentence-BERT model is downloaded on first run; an outage prevents fresh deployments | Possible | Critical |
 | R6 | Loss of secrets (`SUPABASE_KEY`, etc.) | Accidental exposure of credentials in the repository or logs | Unlikely | Critical |
 | R7 | Loss of data in production | Accidental deletion or corruption of the patents table without a recent backup | Unlikely | Catastrophic |
@@ -363,7 +363,7 @@ According to the probability and impact matrix, the risks are classified as foll
 |  | Negligible | Marginal | Moderate | Critical | Catastrophic |
 | --- | --- | --- | --- | --- | --- |
 | **Very Likely** |  |  | R3 | R2 | **R1** |
-| **Possible** |  |  | R4 | R5 |  |
+| **Possible** |  |  |  | R4,R5 |  |
 | **Unlikely** |  |  |  | R6 | R7 |
 | **Rare** |  |  |  |  |  |
 
@@ -371,11 +371,11 @@ According to the probability and impact matrix, the risks are classified as foll
 
 * **R1** → Extreme Risk (Very Likely + Catastrophic)
 * **R2** → Moderate Risk (Very Likely + Critical)
-* **R7** → High Risk (Unlikely + Catastrophic)
+* **R3** → Moderate Risk (Very Likely + Moderate)
+* **R4** → Moderate Risk (Possible + Critical)
 * **R5** → Moderate Risk (Possible + Critical)
 * **R6** → Moderate Risk (Unlikely + Critical)
-* **R3** → Moderate Risk (Very Likely + Moderate)
-* **R4** → Moderate Risk (Possible + Moderate)
+* **R7** → High Risk (Unlikely + Catastrophic)
 
 ### 9.3 RACI Matrix
 
@@ -406,23 +406,23 @@ Migrate to the Supabase Pro plan (already included in the budget at 80,000 COP/m
 
 **R2 — Desynchronized embeddings** (Moderate Risk)
 
-Automate the execution of `generate_[embeddings.py](http://embeddings.py)` through a CI/CD pipeline (GitHub Actions) that is automatically triggered every time new patents are added to the database, eliminating the dependency on manual execution.
+Automate the execution of `generate_embeddings.py` through a CI/CD pipeline (GitHub Actions) that is automatically triggered every time new patents are added to the database, eliminating the dependency on manual execution.
 
-**R3 — Patents without English text** (Moderate Risk)
+**R3 — Slow first request** (Moderate Risk)
 
-Implement a validation script prior to the embedding generation process that detects and discards records with empty fields (title, abstract, or claims), or marks them for manual review before being included in the search index.
+Pre-warm the Sentence-BERT model on deployment by calling a health-check endpoint that triggers the initial model load, so the first real user request does not experience the 3–5 second delay.
 
-**R4 — Incoherent clusters due to fixed K** (Moderate Risk)
+**R4 — Generic embedding model** (Moderate Risk)
 
-Replace the fixed K with an automatic selection method such as the Elbow Method or the Silhouette Index, which calculate the optimal K dynamically according to the size and composition of the current dataset.
+Evaluate search precision with domain-specific test queries and compare against a patent-specialized model such as `PatentSBERTa`. If accuracy is insufficient, swap the embedding model through the configurable pipeline without modifying the rest of the system.
 
-**R5 — Insufficient RAM for the model** (Moderate Risk)
+**R5 — Hugging Face / external dependency outage** (Moderate Risk)
 
-Implement embedding caching to avoid recalculating results for frequent queries, and configure a concurrency limit in the backend (FastAPI) to control the number of simultaneous requests. As a backup, scale the server to a plan with more memory if the MVP goes into real use.
+Cache the model weights inside the Docker image or deployment artifact so the system does not depend on downloading from Hugging Face at runtime. As a fallback, maintain a local copy of the model in the repository or a private storage bucket.
 
-**R6 — Change in PatentPulse policies** (Moderate Risk)
+**R6 — Loss of secrets** (Moderate Risk)
 
-Design the data ingestion component using an adapter pattern, so it can connect to alternative sources such as [Lens.org](http://Lens.org) API or EPO OPS without modifying the rest of the system. Document the expected data schema to facilitate migration.
+Store all credentials exclusively in environment variables or a secrets manager (e.g., GitHub Secrets, Railway variables). Add `.env` files to `.gitignore`, enable secret scanning on the repository, and rotate exposed keys immediately if a leak is detected.
 
 **R7 — Database loss** (High Risk)
 
