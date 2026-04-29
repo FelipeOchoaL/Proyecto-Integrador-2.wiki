@@ -1,18 +1,20 @@
-# Sprint 2 — MVP Version 2
-
 ## Table of Contents
 
-1. [Data Pipeline](#1-data-pipeline)
-2. [Database Architecture](#2-database-architecture)
-3. [Algorithm 1 — Hybrid Search (Online)](#3-algorithm-1--hybrid-search-online)
-4. [Algorithm 2 — K-Means Clustering (Offline)](#4-algorithm-2--k-means-clustering-offline)
-5. [How to Run and Test](#5-how-to-run-and-test)
-6. [Business Case — Section 5: Risks](#6-business-case--section-5-risks)
-   - 6.1 Risk Inventory
-   - 6.2 Probability and Impact Matrix
-   - 6.3 RACI Matrix
-   - 6.4 Mitigation Strategies
-7. [Repository References](#7-repository-references)
+1.  [Data Pipeline](#1-data-pipeline)
+2.  [Database Architecture](#2-database-architecture)
+3.  [Algorithm 1 — Hybrid Search (Online)](#3-algorithm-1--hybrid-search-online)
+4.  [Algorithm 2 — K-Means Clustering (Offline)](#4-algorithm-2--k-means-clustering-offline)
+5.  [How to Run and Test](#5-how-to-run-and-test)
+6.  [Business Case](#6-business-case)
+    * 6.1 Risk Inventory
+    * 6.2 Probability and Impact Matrix
+    * 6.3 RACI Matrix
+    * 6.4 Mitigation Strategies
+    * 6.5 Budget
+        * 6.5.1 Initial Investment (Development Budget)
+        * 6.5.2 Operational Costs
+        * 6.5.3 Budget Summary
+7.  [Repository References](#7-repository-references)
 
 ---
 
@@ -103,41 +105,44 @@ Application available at `http://localhost:3000` (set `NEXT_PUBLIC_API_URL` if t
 
 ---
 
-## 6. Business Case — Section 5: Risks
+## 6. Business Case
+
+This section consolidates the business-side artifacts produced for Sprint 2: risk analysis, mitigation plan, and the project's financial projection (budget and operational costs).
 
 ### 6.1 Risk Inventory
 
 The following risks have been identified for the development and operation of the project:
 
 | Code | Risk | Description | Probability | Impact |
-|------|------|-------------|-------------|--------|
+| --- | --- | --- | --- | --- |
 | R1 | Supabase paused | Supabase's free plan automatically pauses inactive projects, leaving the database inaccessible and the system completely out of service until manually reactivated | Very Likely | Catastrophic |
-| R2 | Desynchronized embeddings | Adding new patents to Supabase without running the `generate_embeddings.py` script leaves those patents without an embedding or cluster_id, making them invisible to semantic search and clustering | Very Likely | Critical |
-| R3 | Patents without English text | Patents exported from PatentPulse with empty title, abstract, or claims fields generate low-quality embeddings that contaminate similarity results and cluster groupings | Very Likely | Moderate |
-| R4 | Incoherent clusters due to fixed K | The number K of clusters in K-means is manually defined. If the dataset changes in size or thematic composition, that value may produce groupings with no technical meaning for the user | Possible | Moderate |
-| R5 | Insufficient RAM for the model | The Sentence-BERT model consumes approximately 500 MB of RAM. If the server has limited memory or receives multiple simultaneous queries, it may cause memory errors or excessive response times | Possible | Critical |
-| R6 | Change in PatentPulse policies | PatentPulse modifies its export limits or removes available fields such as Claims, preventing the system's patent dataset from being updated or expanded | Unlikely | Critical |
-| R7 | Database loss | Supabase's free plan does not guarantee automatic backups. An error, accidental deletion, or service failure could wipe the entire dataset along with pre-computed embeddings and clusters | Unlikely | Catastrophic |
+| R2 | Desynchronized embeddings | Adding new patents without regenerating their embeddings makes them invisible to semantic search until the offline pipeline is re-run | Very Likely | Critical |
+| R3 | Slow first request | The first call to the semantic endpoint takes 3–5 s while the model is loaded into memory, degrading the perceived UX on cold starts | Very Likely | Moderate |
+| R4 | Excel ingestion failure | Format changes or duplicate `pn` values in patent exports can break the loading pipeline | Possible | Moderate |
+| R5 | Hugging Face / external dependency outage | The Sentence-BERT model is downloaded on first run; an outage prevents fresh deployments | Possible | Critical |
+| R6 | Loss of secrets (`SUPABASE_KEY`, etc.) | Accidental exposure of credentials in the repository or logs | Unlikely | Critical |
+| R7 | Loss of data in production | Accidental deletion or corruption of the patents table without a recent backup | Unlikely | Catastrophic |
 
 ### 6.2 Probability and Impact Matrix
 
 According to the probability and impact matrix, the risks are classified as follows:
 
-| | Negligible | Marginal | Moderate | Critical | Catastrophic |
-|---|---|---|---|---|---|
-| **Very Likely** | | | R3 | R2 | **R1** |
-| **Possible** | | | R4 | R5 | |
-| **Unlikely** | | | | R6 | R7 |
-| **Rare** | | | | | |
+|  | Negligible | Marginal | Moderate | Critical | Catastrophic |
+| --- | --- | --- | --- | --- | --- |
+| **Very Likely** |  |  | R3 | R2 | **R1** |
+| **Possible** |  |  | R4 | R5 |  |
+| **Unlikely** |  |  |  | R6 | R7 |
+| **Rare** |  |  |  |  |  |
 
 **Risk classification summary:**
-- **R1** → Extreme Risk (Very Likely + Catastrophic)
-- **R2** → Moderate Risk (Very Likely + Critical)
-- **R7** → High Risk (Unlikely + Catastrophic)
-- **R5** → Moderate Risk (Possible + Critical)
-- **R6** → Moderate Risk (Unlikely + Critical)
-- **R3** → Moderate Risk (Very Likely + Moderate)
-- **R4** → Moderate Risk (Possible + Moderate)
+
+* **R1** → Extreme Risk (Very Likely + Catastrophic)
+* **R2** → Moderate Risk (Very Likely + Critical)
+* **R7** → High Risk (Unlikely + Catastrophic)
+* **R5** → Moderate Risk (Possible + Critical)
+* **R6** → Moderate Risk (Unlikely + Critical)
+* **R3** → Moderate Risk (Very Likely + Moderate)
+* **R4** → Moderate Risk (Possible + Moderate)
 
 ### 6.3 RACI Matrix
 
@@ -190,13 +195,14 @@ Design the data ingestion component using an adapter pattern, so it can connect 
 
 Implement periodic manual backups (weekly) by exporting the complete dataset with embeddings and clusters to an external file (Google Drive or private repository). With Supabase Pro, enable the daily automatic backups included in the plan.
 
-### 6.5 Mitigation Strategies
-# Business Case — Budget
+### 6.5 Budget
 
-## Initial Investment (Development Budget)
+This subsection contains the financial projection of the project: the initial investment required to bring the product to market, and the recurring operational costs once the product is live.
+
+#### 6.5.1 Initial Investment (Development Budget)
 
 | Item | Unit | Unit Cost | Quantity | Subtotal |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **Personnel** | Hour/developer | 25,000 COP | 5 | 10,000,000 COP |
 | **Equipment** | Computer (own) | 0 COP | 5 | 0 COP |
 | **Digital Asset Licenses** | Gemini API | 60,000 COP | 3 | 180,000 COP |
@@ -206,57 +212,59 @@ Implement periodic manual backups (weekly) by exporting the complete dataset wit
 | **Transportation** | N/A | 0 COP | 0 | 0 COP |
 | **Intellectual Property Registration** | N/A | 0 COP | 0 | 0 COP |
 | **Advertising** | Social media | 200,000 COP | N/A | 200,000 COP |
-| **TOTAL** | | | | **10,900,000 COP** |
+| **TOTAL** |  |  |  | **10,900,000 COP** |
 
-> Once the table above is completed, you have the budget required to develop the product or service and bring it to market. From that point on, operations begin.
 
----
+#### 6.5.2 Operational Costs
 
-## Operational Costs
+The following four categories describe the recurring expenses required to keep the product running in production.
 
-### 1. Maintenance Staff
+##### a) Maintenance Staff
 
-| Type | Item | Value |
-|---|---|---|
-| **Fixed Costs** | Personnel | 3,500,000 COP / month |
-| | *Description* | Payment for maintenance staff |
-| **Variable Costs** | N/A | N/A |
-| | *Per unit or client* | N/A |
+| Concept | Item | Value |
+| --- | --- | --- |
+| **Fixed Cost** | Personnel | 3,500,000 COP / month |
+| Description | — | Payment for maintenance staff |
+| **Variable Cost** | N/A | N/A |
+| Per unit or client | — | N/A |
 
----
+##### b) Software Licenses (Recurring)
 
-### 2. Software Licenses
+| Concept | Item | Value |
+| --- | --- | --- |
+| **Fixed Cost** | Licenses | 300,000 COP / month |
+| Description | — | Payment for the different licenses used in production |
+| **Variable Cost** | N/A | N/A |
+| Per unit or client | — | N/A |
 
-| Type | Item | Value |
-|---|---|---|
-| **Fixed Costs** | Licenses | 300,000 COP / month |
-| | *Description* | For payment of different licenses |
-| **Variable Costs** | N/A | N/A |
-| | *Per unit or client* | N/A |
+##### c) Advertising
 
----
+| Concept | Item | Value |
+| --- | --- | --- |
+| **Fixed Cost** | N/A | N/A |
+| Description | — | N/A |
+| **Variable Cost** | Advertising | 200,000 COP |
+| Description | — | Sporadic advertising campaigns across different media |
+| Per unit or client | — | According to the service provider |
 
-### 3. Advertising
+##### d) License Scaling
 
-| Type | Item | Value |
-|---|---|---|
-| **Fixed Costs** | N/A | N/A |
-| | *Description* | N/A |
-| **Variable Costs** | Advertising | 200,000 COP |
-| | *Description* | Sporadic advertising campaigns across different media |
-| | *Per unit or client* | According to service provider |
+| Concept | Item | Value |
+| --- | --- | --- |
+| **Fixed Cost** | N/A | N/A |
+| Description | — | N/A |
+| **Variable Cost** | Licenses | 300,000 COP |
+| Description | — | Increases query capacity or usage according to the license tier |
+| Per unit or client | — | According to each license subscription |
 
----
+#### 6.5.3 Budget Summary
 
-### 4. License Scaling
-
-| Type | Item | Value |
-|---|---|---|
-| **Fixed Costs** | N/A | N/A |
-| | *Description* | N/A |
-| **Variable Costs** | Licenses | 300,000 COP |
-| | *Description* | To increase query capacity or usage according to the license |
-| | *Per unit or client* | According to each license subscription |
+| Concept | Amount |
+| --- | --- |
+| **Initial Investment (one-time)** | 10,900,000 COP |
+| **Fixed Operational Costs (monthly)** | 3,800,000 COP |
+| **Variable Operational Costs (estimated, monthly)** | 500,000 COP |
+| **Estimated total operating cost — first month** | **4,300,000 COP** |
 
 ---
 
