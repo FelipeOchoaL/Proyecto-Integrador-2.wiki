@@ -102,13 +102,14 @@ R7 | Database loss | Supabase's free plan does not guarantee automatic backups. 
 
 
 According to the probability and impact matrix, the risks are classified as follows:
-R1 → Extreme Risk (Very Likely + Catastrophic)
-R2 → Moderate Risk (Very Likely + Critical)
-R7 → High Risk (Unlikely + Catastrophic)
-R5 → Moderate Risk (Possible + Critical)
-R6 → Moderate Risk (Unlikely + Critical)
-R3 → Moderate Risk (Very Likely + Moderate)
-R4 → Moderate Risk (Possible + Moderate)
+-R1 → Extreme Risk (Very Likely + Catastrophic)
+-R2 → Moderate Risk (Very Likely + Critical)
+-R3 → Moderate Risk (Very Likely + Moderate)
+-R4 → Moderate Risk (Possible + Moderate)
+-R5 → Moderate Risk (Possible + Critical)
+-R6 → Moderate Risk (Unlikely + Critical)
+-R7 → High Risk (Unlikely + Catastrophic)
+
 
 
 
