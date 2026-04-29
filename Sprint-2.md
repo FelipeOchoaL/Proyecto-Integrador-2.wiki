@@ -101,16 +101,14 @@ R6 | Change in PatentPulse policies | PatentPulse modifies its export limits or 
 R7 | Database loss | Supabase's free plan does not guarantee automatic backups. An error, accidental deletion, or service failure could wipe the entire dataset along with pre-computed embeddings and clusters | Unlikely | Catastrophic
 
 
-<p>According to the probability and impact matrix, the risks are classified as follows:</p>
-<ul>
-<li><strong>R1</strong> → Extreme Risk (Very Likely + Catastrophic)</li>
-<li><strong>R2</strong> → Moderate Risk (Very Likely + Critical)</li>
-<li><strong>R7</strong> → High Risk (Unlikely + Catastrophic)</li>
-<li><strong>R5</strong> → Moderate Risk (Possible + Critical)</li>
-<li><strong>R6</strong> → Moderate Risk (Unlikely + Critical)</li>
-<li><strong>R3</strong> → Moderate Risk (Very Likely + Moderate)</li>
-<li><strong>R4</strong> → Moderate Risk (Possible + Moderate)</li>
-</ul>
+According to the probability and impact matrix, the risks are classified as follows:
+R1 → Extreme Risk (Very Likely + Catastrophic)
+R2 → Moderate Risk (Very Likely + Critical)
+R7 → High Risk (Unlikely + Catastrophic)
+R5 → Moderate Risk (Possible + Critical)
+R6 → Moderate Risk (Unlikely + Critical)
+R3 → Moderate Risk (Very Likely + Moderate)
+R4 → Moderate Risk (Possible + Moderate)
 
 
 
