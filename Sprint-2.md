@@ -5,16 +5,17 @@
 3.  [Algorithm 1 — Hybrid Search (Online)](#3-algorithm-1--hybrid-search-online)
 4.  [Algorithm 2 — K-Means Clustering (Offline)](#4-algorithm-2--k-means-clustering-offline)
 5.  [How to Run and Test](#5-how-to-run-and-test)
-6.  [Business Case](#6-business-case)
-    * 6.1 Risk Inventory
-    * 6.2 Probability and Impact Matrix
-    * 6.3 RACI Matrix
-    * 6.4 Mitigation Strategies
-    * 6.5 Budget
-        * 6.5.1 Initial Investment (Development Budget)
-        * 6.5.2 Operational Costs
-        * 6.5.3 Budget Summary
-7.  [Repository References](#7-repository-references)
+6.  [Automated Testing Strategy](#6-automated-testing-strategy)
+7.  [Business Case](#7-business-case)
+    * 7.1 Risk Inventory
+    * 7.2 Probability and Impact Matrix
+    * 7.3 RACI Matrix
+    * 7.4 Mitigation Strategies
+    * 7.5 Budget
+        * 7.5.1 Initial Investment (Development Budget)
+        * 7.5.2 Operational Costs
+        * 7.5.3 Budget Summary
+8.  [Repository References](#8-repository-references)
 
 ---
 
@@ -105,11 +106,38 @@ Application available at `http://localhost:3000` (set `NEXT_PUBLIC_API_URL` if t
 
 ---
 
-## 6. Business Case
+## 6. Automated Testing Strategy
+
+Each feature delivered in this sprint has at least two automated tests: one for the happy path and one for an alternative flow. This lets manual testing focus on usability and user experience, while the automated suite ensures the backend logic stays stable across changes.
+
+| Feature | Test Type | Justification |
+|---|---|---|
+| Paginated patent listing — Happy path | Unit Test | Ensures that when the user requests a page of patents, they actually receive the results from that page and not from another. |
+| Paginated patent listing — Alternative flow | Unit Test | Confirms that when there are no patents in the database, the app returns an empty list instead of breaking, and that if the database goes down, the error bubbles up to the frontend so it can show a clear message. |
+| Pagination offset calculation — Happy path | Scenario Test | Checks across different page sizes (10, 50) and page numbers that the user never sees duplicate results or skipped records when navigating between pages. |
+| Pagination offset calculation — Alternative flow | Scenario Test | Verifies that requesting the first page or using small page sizes still works correctly, regardless of the combination. |
+| Patent detail by ID — Happy path | Unit Test | Guarantees that when opening a patent, the user sees the right information for that patent and not a different one. |
+| Patent detail by ID — Alternative flow | Unit Test | Ensures that if someone tries to open a patent that doesn't exist (a broken link or a wrong ID), the app responds with a clear error instead of crashing. |
+| Lexical patent search — Happy path | Unit Test | Verifies that when searching for a word, the system looks through the title, abstract, and patent number, returning results that actually contain the term. |
+| Lexical patent search — Alternative flow | Unit Test | Confirms that when the search finds no matches, the app cleanly returns an empty list, instead of partial results or an error. |
+| Search with different query formats — Happy path | Scenario Test | Checks that the search understands real user input: with accents, in uppercase, with technical codes like CPC, or full patent numbers. |
+| Search with different query formats — Alternative flow | Scenario Test | Ensures that whatever the user types reaches the search filter without being lost or transformed, preventing missed results. |
+| Health check endpoint — Happy path | Integration Test | Confirms that the service is up and responding. If this test fails, we know upfront that something serious is wrong before testing anything else. |
+| Health check endpoint — Alternative flow | Integration Test | Verifies that the response identifies the service by name, which helps external monitoring tools recognize which app they are checking. |
+| Paginated listing via API — Happy path | Integration Test | Confirms that the server's response carries the data the frontend needs to render the patent list and the pagination controls. |
+| Paginated listing via API — Alternative flow | Integration Test | Ensures that if someone tampers with the URL using invalid values (page 0, oversized page size), the app responds with a controlled error instead of processing them and returning weird data. |
+| Lexical search via API — Happy path | Integration Test | Covers test case CP-US01-01: the user types a word into the search bar and the system returns related results. |
+| Lexical search via API — Alternative flow | Integration Test | Covers test case CP-US01-04: if the user submits an empty search, the app does not process the request and asks for valid text. |
+| Patent detail via API — Happy path | Integration Test | Ensures that when opening a patent, the user receives the full record, including title, abstract, number, and all other visible fields. |
+| Patent detail via API — Alternative flow | Integration Test | Verifies that requesting a patent that doesn't exist returns a clear "not found" message, and that requesting an invalid ID (text instead of a number) is rejected as well. |
+
+---
+
+## 7. Business Case
 
 This section consolidates the business-side artifacts produced for Sprint 2: risk analysis, mitigation plan, and the project's financial projection (budget and operational costs).
 
-### 6.1 Risk Inventory
+### 7.1 Risk Inventory
 
 The following risks have been identified for the development and operation of the project:
 
@@ -123,7 +151,7 @@ The following risks have been identified for the development and operation of th
 | R6 | Loss of secrets (`SUPABASE_KEY`, etc.) | Accidental exposure of credentials in the repository or logs | Unlikely | Critical |
 | R7 | Loss of data in production | Accidental deletion or corruption of the patents table without a recent backup | Unlikely | Catastrophic |
 
-### 6.2 Probability and Impact Matrix
+### 7.2 Probability and Impact Matrix
 
 According to the probability and impact matrix, the risks are classified as follows:
 
@@ -144,7 +172,7 @@ According to the probability and impact matrix, the risks are classified as foll
 * **R3** → Moderate Risk (Very Likely + Moderate)
 * **R4** → Moderate Risk (Possible + Moderate)
 
-### 6.3 RACI Matrix
+### 7.3 RACI Matrix
 
 The RACI matrix establishes the level of involvement of each role in the project's risk management activities:
 
@@ -165,7 +193,7 @@ The RACI matrix establishes the level of involvement of each role in the project
 | 6. Execute corrective actions | I | A | R | R | R | C |
 | 7. Document and report risk status | A | R | I | I | I | I |
 
-### 6.4 Mitigation Strategies
+### 7.4 Mitigation Strategies
 
 **R1 — Supabase paused** (Extreme Risk)
 
@@ -173,7 +201,7 @@ Migrate to the Supabase Pro plan (already included in the budget at 80,000 COP/m
 
 **R2 — Desynchronized embeddings** (Moderate Risk)
 
-Automate the execution of `generate_embeddings.py` through a CI/CD pipeline (GitHub Actions) that is automatically triggered every time new patents are added to the database, eliminating the dependency on manual execution.
+Automate the execution of `generate_[embeddings.py](http://embeddings.py)` through a CI/CD pipeline (GitHub Actions) that is automatically triggered every time new patents are added to the database, eliminating the dependency on manual execution.
 
 **R3 — Patents without English text** (Moderate Risk)
 
@@ -189,17 +217,17 @@ Implement embedding caching to avoid recalculating results for frequent queries,
 
 **R6 — Change in PatentPulse policies** (Moderate Risk)
 
-Design the data ingestion component using an adapter pattern, so it can connect to alternative sources such as Lens.org API or EPO OPS without modifying the rest of the system. Document the expected data schema to facilitate migration.
+Design the data ingestion component using an adapter pattern, so it can connect to alternative sources such as [Lens.org](http://Lens.org) API or EPO OPS without modifying the rest of the system. Document the expected data schema to facilitate migration.
 
 **R7 — Database loss** (High Risk)
 
 Implement periodic manual backups (weekly) by exporting the complete dataset with embeddings and clusters to an external file (Google Drive or private repository). With Supabase Pro, enable the daily automatic backups included in the plan.
 
-### 6.5 Budget
+### 7.5 Budget
 
 This subsection contains the financial projection of the project: the initial investment required to bring the product to market, and the recurring operational costs once the product is live.
 
-#### 6.5.1 Initial Investment (Development Budget)
+#### 7.5.1 Initial Investment (Development Budget)
 
 | Item | Unit | Unit Cost | Quantity | Subtotal |
 | --- | --- | --- | --- | --- |
@@ -215,7 +243,7 @@ This subsection contains the financial projection of the project: the initial in
 | **TOTAL** |  |  |  | **10,900,000 COP** |
 
 
-#### 6.5.2 Operational Costs
+#### 7.5.2 Operational Costs
 
 The following four categories describe the recurring expenses required to keep the product running in production.
 
@@ -257,7 +285,7 @@ The following four categories describe the recurring expenses required to keep t
 | Description | — | Increases query capacity or usage according to the license tier |
 | Per unit or client | — | According to each license subscription |
 
-#### 6.5.3 Budget Summary
+#### 7.5.3 Budget Summary
 
 | Concept | Amount |
 | --- | --- |
@@ -268,11 +296,11 @@ The following four categories describe the recurring expenses required to keep t
 
 ---
 
-## 7. Repository References
+## 8. Repository References
 
 | Document | Description |
 |----------|-------------|
-| `algoritmo.md` | Algorithm design and justification (BM25 + Sentence-BERT + K-means). |
-| `implementacion.md` | Step-by-step technical guide and SQL verification queries. |
-| `README.md` | General project installation and repository architecture. |
-| `pruebas.md` | Automated testing strategy and usability protocol. |
+| `[algoritmo.md](http://algoritmo.md)` | Algorithm design and justification (BM25 + Sentence-BERT + K-means). |
+| `[implementacion.md](http://implementacion.md)` | Step-by-step technical guide and SQL verification queries. |
+| `[README.md](http://README.md)` | General project installation and repository architecture. |
+| `[pruebas.md](http://pruebas.md)` | Automated testing strategy and usability protocol. |
