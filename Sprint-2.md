@@ -70,3 +70,24 @@ No sustituye a la búsqueda por query; complementa el mapa temático del dataset
 
 ---
 
+## 7. RACI Matrix
+
+R (Responsible) — The person who performs the task and does the work
+A (Accountable) — The person who is ultimately answerable for the task's completion and approves the outcome
+C (Consulted) — The person whose opinion is sought before making decisions, provides relevant expertise
+I (Informed) — The person who is notified after the task is completed, only needs to know what happened
+
+Risk management activity | PO (Grid) | Analyst/SM | Backend Dev | Frontend Dev | Tester/QA | UX
+-- | -- | -- | -- | -- | -- | --
+1. Identify risks | A | R | C | C | C | I
+2. Analyze probability and impact | A | R | C | I | C | I
+3. Define mitigation plans | A | R | R | R | C | I
+4. Implement preventive actions | I | A | R | R | R | I
+5. Monitor risks during sprints | A | R | C | C | I | I
+6. Execute corrective actions | I | A | R | R | R | C
+7. Document and report risk status | A | R | I | I | I | I
+
+
+<p>¿Quieres ajustar algo o seguimos con otra parte de la documentación?</p></body></html>
+
+
