@@ -190,6 +190,74 @@ Design the data ingestion component using an adapter pattern, so it can connect 
 
 Implement periodic manual backups (weekly) by exporting the complete dataset with embeddings and clusters to an external file (Google Drive or private repository). With Supabase Pro, enable the daily automatic backups included in the plan.
 
+### 6.5 Mitigation Strategies
+# Business Case — Budget
+
+## Initial Investment (Development Budget)
+
+| Item | Unit | Unit Cost | Quantity | Subtotal |
+|---|---|---|---|---|
+| **Personnel** | Hour/developer | 25,000 COP | 5 | 10,000,000 COP |
+| **Equipment** | Computer (own) | 0 COP | 5 | 0 COP |
+| **Digital Asset Licenses** | Gemini API | 60,000 COP | 3 | 180,000 COP |
+| **Digital Asset Licenses** | Supabase | 80,000 COP | 3 | 240,000 COP |
+| **Digital Asset Licenses** | Lens API | 100,000 COP | 3 | 300,000 COP |
+| **Digital Asset Licenses** | Vercel | 60,000 COP | 3 | 180,000 COP |
+| **Transportation** | N/A | 0 COP | 0 | 0 COP |
+| **Intellectual Property Registration** | N/A | 0 COP | 0 | 0 COP |
+| **Advertising** | Social media | 200,000 COP | N/A | 200,000 COP |
+| **TOTAL** | | | | **10,900,000 COP** |
+
+> Once the table above is completed, you have the budget required to develop the product or service and bring it to market. From that point on, operations begin.
+
+---
+
+## Operational Costs
+
+### 1. Maintenance Staff
+
+| Type | Item | Value |
+|---|---|---|
+| **Fixed Costs** | Personnel | 3,500,000 COP / month |
+| | *Description* | Payment for maintenance staff |
+| **Variable Costs** | N/A | N/A |
+| | *Per unit or client* | N/A |
+
+---
+
+### 2. Software Licenses
+
+| Type | Item | Value |
+|---|---|---|
+| **Fixed Costs** | Licenses | 300,000 COP / month |
+| | *Description* | For payment of different licenses |
+| **Variable Costs** | N/A | N/A |
+| | *Per unit or client* | N/A |
+
+---
+
+### 3. Advertising
+
+| Type | Item | Value |
+|---|---|---|
+| **Fixed Costs** | N/A | N/A |
+| | *Description* | N/A |
+| **Variable Costs** | Advertising | 200,000 COP |
+| | *Description* | Sporadic advertising campaigns across different media |
+| | *Per unit or client* | According to service provider |
+
+---
+
+### 4. License Scaling
+
+| Type | Item | Value |
+|---|---|---|
+| **Fixed Costs** | N/A | N/A |
+| | *Description* | N/A |
+| **Variable Costs** | Licenses | 300,000 COP |
+| | *Description* | To increase query capacity or usage according to the license |
+| | *Per unit or client* | According to each license subscription |
+
 ---
 
 ## 7. Repository References
