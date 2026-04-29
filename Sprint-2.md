@@ -111,6 +111,6 @@ R7 | Database loss | Supabase's free plan does not guarantee automatic backups. 
 <li><strong>R3</strong> → Moderate Risk (Very Likely + Moderate)</li>
 <li><strong>R4</strong> → Moderate Risk (Possible + Moderate)</li>
 </ul>
-<p>¿Quieres que agregue una columna de estrategia de mitigación?</p></body></html>
+
 
 
