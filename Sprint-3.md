@@ -19,8 +19,6 @@
 
 # Usability Testing
 
-> Record of responses collected during usability evaluation sessions. Tests were conducted with 3 participants in person.
-
 ## Participant profiles
 
 | # | Participant | Profile |
