@@ -233,6 +233,41 @@ The average of 70.3 exceeds the minimum threshold by 2.3 points. Participant 1, 
 - Search term persistence worked correctly and was well received, though participants without experience took a few seconds to notice the term was still active.
 - The search bar was the most visible element for all 3 participants, indicating that the visual hierarchy of the main entry point is well executed.
 
+
+
+
+## Project Feasibility
+
+### Analysis
+
+#### Technical Feasibility
+
+Our project is technically feasible. The selected technology stack (FastAPI + Next.js + Supabase + Sentence-BERT + Lens API) consists of mature, well-documented tools with affordable plans suitable for an academic MVP. The decoupled component-based architecture (Frontend, Backend API, Patent Retrieval Engine, AI/NLP Component, Clustering Module) enables each module to be developed and iterated independently, reducing overall technical risk.
+
+The most complex functional requirements — semantic search (RF04), automatic clustering (RF06), and the conversational interface (RF15) — already have reference implementations in the literature and in open-source libraries such as Scikit-learn and Hugging Face, making development reproducible and adaptable to the team’s scope.
+
+Compliance with the performance requirement (NFR3: response time under 10 seconds) is achievable through the use of precomputed embeddings stored in Supabase, avoiding real-time computation for every query.
+
+#### Operational Feasibility
+
+The estimated monthly operating cost is approximately 4,100,000 COP in fixed expenses (maintenance personnel + licenses), with low and predictable variable costs that scale proportionally with usage. This makes the project sustainable for an initial operation targeting academic and medium-scale business users.
+
+The team has the necessary roles to sustain operations: a backend developer for system maintenance, a frontend developer for UI iterations, and a QA profile for result validation. The learning curve related to patents is mitigated by the fact that the project does not require the team to be legal experts, since it processes natural language.
+
+The main operational risk identified is the dependency on external services (Supabase, Lens API, Gemini API), all of which have active paid plans that ensure availability, along with mitigation strategies defined in Section 5.
+
+### Conclusion
+
+Our project is viable both technically and operationally. The cost analysis shows a pre-operational investment of 10,900,000 COP, with fixed monthly operating costs of 4,100,000 COP, which is proportional to the value delivered: reducing the process of searching and analyzing similar patents from hours to minutes during early design stages.
+
+From a cost-benefit perspective, our project solves a real and costly problem for designers, engineers, and researchers who risk investing resources in ideas that may already be patented. Unlike competitors such as Lens.org, IPRally, or PQAI, our solution integrates semantic search, clustering, temporal analysis, and visualization into a single accessible platform that does not require prior legal knowledge, representing a clear competitive advantage in the academic and startup segment.
+
+Our project is aligned with the mission of Grid EAFIT to generate applied knowledge that connects scientific research with real industry needs, and it has the potential to scale into a commercial product once the MVP is validated with real users during Sprint 3.
+
+
+
+
+
 # User Manual
 Presented in video format and covers the main features of the platform step by step: how to navigate the interface, how to run a search using natural language or patent numbers, how to read a patent's full detail page, how to open a patent in Espacenet, and how to explore automatically suggested similar patents.
 The manual is aimed at any user who wants to search and explore the patent corpus, regardless of their technical background.
