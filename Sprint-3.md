@@ -1,17 +1,40 @@
-# User Testing Protocol Responses — Patentologos
+# Table of contents
+
+- [Usability Testing](#usability-testing)
+  - [Participant profiles](#participant-profiles)
+  - [Hypothesis #1: Basic search](#hypothesis-1-effective-and-efficient-basic-search)
+  - [Hypothesis #2: Progressive exploration](#hypothesis-2-progressive-exploration-list-detail-and-back)
+  - [Hypothesis #3: Search persistence](#hypothesis-3-search-context-persistence)
+  - [Hypothesis #4: Official source access](#hypothesis-4-access-to-the-official-patent-source)
+  - [Hypothesis #5: Key element perception](#hypothesis-5-perception-of-key-elements)
+  - [Hypothesis #6: SUS satisfaction](#hypothesis-6-frictionless-experience-and-positive-impact)
+  - [Moderator observations](#general-moderator-observations)
+- [Project Feasibility](#project-feasibility)
+  - [Technical Feasibility](#technical-feasibility)
+  - [Operational Feasibility](#operational-feasibility)
+  - [Conclusion](#conclusion)
+- [User Manual](#user-manual)
+
+---
+
+# Usability Testing
 
 > Record of responses collected during usability evaluation sessions. Tests were conducted with 3 participants in person.
 
-**Participant profiles:**
-- Participant 1: Nicolás Uribe — university student with prior experience consulting patent databases (Google Patents, Espacenet)
-- Participant 2: Juan David Velásquez — university student with no prior experience in patent consultation
-- Participant 3: Valentina Zapata — university student with no prior experience in patent consultation
+## Participant profiles
+
+| # | Participant | Profile |
+|---|---|---|
+| 1 | Nicolás Uribe | University student with prior experience consulting patent databases (Google Patents, Espacenet) |
+| 2 | Juan David Velásquez | University student with no prior experience in patent consultation |
+| 3 | Valentina Zapata | University student with no prior experience in patent consultation |
 
 ---
 
 ## Hypothesis #1: Effective and efficient basic search
 
-### Pre-task questions
+<details>
+<summary><strong>Pre-task questions</strong></summary>
 
 **1. How do you currently search for information about patents?**
 
@@ -25,7 +48,10 @@
 - Juan David: "I'm not really sure what a patent contains, but I'd guess something like the name, who made it, and what it's for."
 - Valentina: "The basics: title, what it's about, who registered it. Kind of like an article but for inventions."
 
-### Post-task questions
+</details>
+
+<details>
+<summary><strong>Post-task questions</strong></summary>
 
 **1. Did you find the information you expected?**
 
@@ -39,6 +65,8 @@
 - Juan David: "The title, basically. Everything else sounded very technical and I couldn't really interpret it."
 - Valentina: "The abstract was the most useful, even if it's hard to read. The patent number meant nothing to me — I don't know how you're supposed to read that."
 
+</details>
+
 ### Timing table — Task #1
 
 | Participant | Time (sec) | Completed correctly |
@@ -47,18 +75,19 @@
 | Juan David Velásquez | 38 | Yes |
 | Valentina Zapata | 35 | Yes |
 
-### Hypothesis #1 summary
+### Summary
 
-**Criterion:** 4 out of 5 users complete the task correctly — *adjusted to: 2 out of 3.*
-**Criterion:** 3 out of 5 users complete in under 45 seconds — *adjusted to: 2 out of 3.*
-
-All 3 participants completed the task within the expected time (45 sec). **Hypothesis met.**
+> **Criterion:** 4 out of 5 users complete the task correctly — *adjusted to: 2 out of 3.*
+> **Criterion:** 3 out of 5 users complete in under 45 seconds — *adjusted to: 2 out of 3.*
+>
+> All 3 participants completed the task within the expected time (45 sec). **Hypothesis met.**
 
 ---
 
 ## Hypothesis #2: Progressive exploration (list, detail, and back)
 
-### Pre-task questions
+<details>
+<summary><strong>Pre-task questions</strong></summary>
 
 **1. When browsing search results, do you prefer to see all the information at once or go into detail based on your interest?**
 
@@ -66,7 +95,10 @@ All 3 participants completed the task within the expected time (45 sec). **Hypot
 - Juan David: "I prefer everything visible from the start. I don't like having to go in and out of screens."
 - Valentina: "Depends. If the summary is clear I'll stay there, but if something interests me I need the full detail."
 
-### Post-task questions
+</details>
+
+<details>
+<summary><strong>Post-task questions</strong></summary>
 
 **1. Was the transition from the list to the detail view clear?**
 
@@ -80,6 +112,8 @@ All 3 participants completed the task within the expected time (45 sec). **Hypot
 - Juan David: "At first I didn't see it, I looked around for a moment before noticing the button in the upper left. Once I saw it, it was easy."
 - Valentina: "I found it, it was at the top. Took me a second to spot it but it's in a logical place."
 
+</details>
+
 ### Timing table — Task #2
 
 | Participant | Time (sec) | Opened detail without help | Completed return without help |
@@ -88,18 +122,19 @@ All 3 participants completed the task within the expected time (45 sec). **Hypot
 | Juan David Velásquez | 26 | Yes | Yes |
 | Valentina Zapata | 22 | Yes | Yes |
 
-### Hypothesis #2 summary
+### Summary
 
-**Criterion:** 5 out of 5 users open the detail without help — *adjusted to: 3 out of 3.* Met.
-**Criterion:** 4 out of 5 users complete the task in under 30 seconds — *adjusted to: 2 out of 3.*
-
-All 3 participants opened the detail without assistance. Nicolás identified the "Back to list" button immediately. Juan David and Valentina took a few seconds to notice it but used it without help. None resorted to the browser back button. **Hypothesis met.**
+> **Criterion:** 5 out of 5 users open the detail without help — *adjusted to: 3 out of 3.* Met.
+> **Criterion:** 4 out of 5 users complete the task in under 30 seconds — *adjusted to: 2 out of 3.*
+>
+> All 3 participants opened the detail without assistance. Nicolás identified the "Back to list" button immediately. Juan David and Valentina took a few seconds to notice it but used it without help. None resorted to the browser back button. **Hypothesis met.**
 
 ---
 
 ## Hypothesis #3: Search context persistence
 
-### Pre-task questions
+<details>
+<summary><strong>Pre-task questions</strong></summary>
 
 **1. When browsing results and entering a detail view, does losing your search term on the way back bother you?**
 
@@ -107,7 +142,10 @@ All 3 participants opened the detail without assistance. Nicolás identified the
 - Juan David: "I hadn't really noticed that before, but if I had to retype the same thing every time it would definitely be annoying."
 - Valentina: "Yes, it's happened to me on other sites and it always breaks my focus. I prefer it stays saved."
 
-### Post-task questions
+</details>
+
+<details>
+<summary><strong>Post-task questions</strong></summary>
 
 **1. Was your search term still there when you came back?**
 
@@ -121,6 +159,8 @@ All 3 participants opened the detail without assistance. Nicolás identified the
 - Juan David: "I was a bit confused at first, but after the first round I got the hang of it."
 - Valentina: "Pretty normal, though sometimes I wasn't sure where in the app I was."
 
+</details>
+
 ### Timing table — Task #3
 
 | Participant | Time (sec) | Term preserved | Repeated search |
@@ -129,18 +169,19 @@ All 3 participants opened the detail without assistance. Nicolás identified the
 | Juan David Velásquez | 17 | Yes | No |
 | Valentina Zapata | 15 | Yes | No |
 
-### Hypothesis #3 summary
+### Summary
 
-**Criterion:** 5 out of 5 users find the term preserved — *adjusted to: 3 out of 3.* Met.
-**Criterion:** 4 out of 5 users complete the task without retyping the term — *adjusted to: 3 out of 3.* Met.
-
-All 3 participants found the term preserved and none needed to retype it. Navigation felt natural once participants without experience got past the initial learning curve. **Hypothesis met.**
+> **Criterion:** 5 out of 5 users find the term preserved — *adjusted to: 3 out of 3.* Met.
+> **Criterion:** 4 out of 5 users complete the task without retyping the term — *adjusted to: 3 out of 3.* Met.
+>
+> All 3 participants found the term preserved and none needed to retype it. Navigation felt natural once participants without experience got past the initial learning curve. **Hypothesis met.**
 
 ---
 
 ## Hypothesis #4: Access to the official patent source
 
-### Pre-task questions
+<details>
+<summary><strong>Pre-task questions</strong></summary>
 
 **1. When consulting a patent, do you need to review the full official document? What would you use it for?**
 
@@ -148,7 +189,10 @@ All 3 participants found the term preserved and none needed to retype it. Naviga
 - Juan David: "I don't know what that document contains. I've never opened a full patent — I wouldn't even know what to do with it."
 - Valentina: "If something catches my attention I would open it, mostly to verify. But not as a first option."
 
-### Post-task questions
+</details>
+
+<details>
+<summary><strong>Post-task questions</strong></summary>
 
 **1. Did you know where the link was taking you?**
 
@@ -162,6 +206,8 @@ All 3 participants found the term preserved and none needed to retype it. Naviga
 - Juan David: "It took some effort. I spent a moment scanning the screen before I found it — it's not the first thing you see."
 - Valentina: "It was at the bottom, I had to scroll. It's not hidden exactly, but it doesn't jump out either."
 
+</details>
+
 ### Timing table — Task #4
 
 | Participant | Time (sec) | Identified link without help | Opened link correctly |
@@ -170,24 +216,27 @@ All 3 participants found the term preserved and none needed to retype it. Naviga
 | Juan David Velásquez | 28 | Yes | Yes |
 | Valentina Zapata | 24 | Yes | Yes |
 
-### Hypothesis #4 summary
+### Summary
 
-**Criterion:** 4 out of 5 users identify the link without help — *adjusted to: 3 out of 3.* Met.
-**Criterion:** 4 out of 5 users open the link correctly — *adjusted to: 3 out of 3.* Met.
-
-All 3 participants found and used the link correctly. However, participants without experience took longer due to the link's position at the bottom of the detail view. All needed to scroll to find it. **Hypothesis met, though with some friction in locating the link.**
+> **Criterion:** 4 out of 5 users identify the link without help — *adjusted to: 3 out of 3.* Met.
+> **Criterion:** 4 out of 5 users open the link correctly — *adjusted to: 3 out of 3.* Met.
+>
+> All 3 participants found and used the link correctly. However, participants without experience took longer due to the link's position at the bottom of the detail view. All needed to scroll to find it. **Hypothesis met, though with some friction in locating the link.**
 
 ---
 
 ## Hypothesis #5: Perception of key elements
 
-### Responses to the initial observation (10 seconds without clicking)
+<details>
+<summary><strong>Responses to the initial observation (10 seconds without clicking)</strong></summary>
 
 **Which three elements caught your attention first and what do you think each one does?**
 
 - Nicolás: "The search bar, the logo, and the search button. The bar is for typing what I want to find, the button runs the search, and the logo I assume takes me to the home page."
 - Juan David: "I saw the search bar, the app name, and a button. The bar for typing what I'm looking for, the button to search."
 - Valentina: "First the search bar, then the name at the top and a magnifying glass icon. It was pretty clear what each thing was for."
+
+</details>
 
 ### Timing table — Task #5
 
@@ -197,12 +246,12 @@ All 3 participants found and used the link correctly. However, participants with
 | Juan David Velásquez | Yes | Yes |
 | Valentina Zapata | Yes | Yes |
 
-### Hypothesis #5 summary
+### Summary
 
-**Criterion:** 4 out of 5 users mention the bar among the first 3 elements — *adjusted to: 3 out of 3.* Met.
-**Criterion:** 3 out of 5 users correctly identify the function of the main buttons — *adjusted to: 2 out of 3.* Met.
-
-All 3 participants mentioned the search bar as one of the first elements they noticed. Participant 2 had some doubts about a secondary button but correctly identified the main flow. **Hypothesis met.**
+> **Criterion:** 4 out of 5 users mention the bar among the first 3 elements — *adjusted to: 3 out of 3.* Met.
+> **Criterion:** 3 out of 5 users correctly identify the function of the main buttons — *adjusted to: 2 out of 3.* Met.
+>
+> All 3 participants mentioned the search bar as one of the first elements they noticed. Participant 2 had some doubts about a secondary button but correctly identified the main flow. **Hypothesis met.**
 
 ---
 
@@ -217,11 +266,11 @@ All 3 participants mentioned the search bar as one of the first elements they no
 | Valentina Zapata | 69.5 |
 | **Average** | **70.3** |
 
-### Hypothesis #6 summary
+### Summary
 
-**Criterion:** Average SUS score ≥ 68.
-
-The average of 70.3 exceeds the minimum threshold by 2.3 points. Participant 1, with prior experience, scored highest. The participants without experience landed just above the threshold individually, suggesting the app works well for users who already know the domain but has room to improve for newcomers. **Hypothesis met by a narrow margin.**
+> **Criterion:** Average SUS score ≥ 68.
+>
+> The average of 70.3 exceeds the minimum threshold by 2.3 points. Participant 1, with prior experience, scored highest. The participants without experience landed just above the threshold individually, suggesting the app works well for users who already know the domain but has room to improve for newcomers. **Hypothesis met by a narrow margin.**
 
 ---
 
@@ -233,22 +282,21 @@ The average of 70.3 exceeds the minimum threshold by 2.3 points. Participant 1, 
 - Search term persistence worked correctly and was well received, though participants without experience took a few seconds to notice the term was still active.
 - The search bar was the most visible element for all 3 participants, indicating that the visual hierarchy of the main entry point is well executed.
 
+---
 
+# Project Feasibility
 
+## Analysis
 
-## Project Feasibility
-
-### Analysis
-
-#### Technical Feasibility
+### Technical Feasibility
 
 Our project is technically feasible. The selected technology stack (FastAPI + Next.js + Supabase + Sentence-BERT + Lens API) consists of mature, well-documented tools with affordable plans suitable for an academic MVP. The decoupled component-based architecture (Frontend, Backend API, Patent Retrieval Engine, AI/NLP Component, Clustering Module) enables each module to be developed and iterated independently, reducing overall technical risk.
 
-The most complex functional requirements — semantic search (RF04), automatic clustering (RF06), and the conversational interface (RF15) — already have reference implementations in the literature and in open-source libraries such as Scikit-learn and Hugging Face, making development reproducible and adaptable to the team’s scope.
+The most complex functional requirements — semantic search (RF04), automatic clustering (RF06), and the conversational interface (RF15) — already have reference implementations in the literature and in open-source libraries such as Scikit-learn and Hugging Face, making development reproducible and adaptable to the team's scope.
 
 Compliance with the performance requirement (NFR3: response time under 10 seconds) is achievable through the use of precomputed embeddings stored in Supabase, avoiding real-time computation for every query.
 
-#### Operational Feasibility
+### Operational Feasibility
 
 The estimated monthly operating cost is approximately 4,100,000 COP in fixed expenses (maintenance personnel + licenses), with low and predictable variable costs that scale proportionally with usage. This makes the project sustainable for an initial operation targeting academic and medium-scale business users.
 
@@ -256,7 +304,7 @@ The team has the necessary roles to sustain operations: a backend developer for 
 
 The main operational risk identified is the dependency on external services (Supabase, Lens API, Gemini API), all of which have active paid plans that ensure availability, along with mitigation strategies defined in Section 5.
 
-### Conclusion
+## Conclusion
 
 Our project is viable both technically and operationally. The cost analysis shows a pre-operational investment of 10,900,000 COP, with fixed monthly operating costs of 4,100,000 COP, which is proportional to the value delivered: reducing the process of searching and analyzing similar patents from hours to minutes during early design stages.
 
@@ -264,12 +312,12 @@ From a cost-benefit perspective, our project solves a real and costly problem fo
 
 Our project is aligned with the mission of Grid EAFIT to generate applied knowledge that connects scientific research with real industry needs, and it has the potential to scale into a commercial product once the MVP is validated with real users during Sprint 3.
 
-
-
-
+---
 
 # User Manual
+
 Presented in video format and covers the main features of the platform step by step: how to navigate the interface, how to run a search using natural language or patent numbers, how to read a patent's full detail page, how to open a patent in Espacenet, and how to explore automatically suggested similar patents.
+
 The manual is aimed at any user who wants to search and explore the patent corpus, regardless of their technical background.
 
 [Watch the user manual here](https://1drv.ms/v/c/bdbe284470010e71/IQDU9_YLjJBwRJGKQJ5ydUqMAc9WYdXlKVkHNnRc_KnzbGY?e=4Cgpdw)
