@@ -232,3 +232,9 @@ The average of 70.3 exceeds the minimum threshold by 2.3 points. Participant 1, 
 - The link to the official source was found by everyone, but its position at the bottom of the detail view required scrolling and caused delays for participants without experience.
 - Search term persistence worked correctly and was well received, though participants without experience took a few seconds to notice the term was still active.
 - The search bar was the most visible element for all 3 participants, indicating that the visual hierarchy of the main entry point is well executed.
+
+# User Manual
+Presented in video format and covers the main features of the platform step by step: how to navigate the interface, how to run a search using natural language or patent numbers, how to read a patent's full detail page, how to open a patent in Espacenet, and how to explore automatically suggested similar patents.
+The manual is aimed at any user who wants to search and explore the patent corpus, regardless of their technical background.
+
+[Watch the user manual here](https://1drv.ms/v/c/bdbe284470010e71/IQDU9_YLjJBwRJGKQJ5ydUqMAc9WYdXlKVkHNnRc_KnzbGY?e=4Cgpdw)
