@@ -117,8 +117,8 @@
 | Participant | Time (sec) | Opened detail without help | Completed return without help |
 |---|---|---|---|
 | Nicolás Uribe | 13 | Yes | Yes |
-| Juan David Velásquez | 26 | Yes | Yes |
-| Valentina Zapata | 22 | Yes | Yes |
+| Juan David Velásquez | 18 | Yes | Yes |
+| Valentina Zapata | 19 | Yes | Yes |
 
 ### Summary
 
@@ -211,7 +211,7 @@
 | Participant | Time (sec) | Identified link without help | Opened link correctly |
 |---|---|---|---|
 | Nicolás Uribe | 15 | Yes | Yes |
-| Juan David Velásquez | 28 | Yes | Yes |
+| Juan David Velásquez | 22 | Yes | Yes |
 | Valentina Zapata | 24 | Yes | Yes |
 
 ### Summary
