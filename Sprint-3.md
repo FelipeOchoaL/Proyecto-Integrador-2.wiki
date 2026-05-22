@@ -9,6 +9,7 @@
   - [Hypothesis #5: Key element perception](#hypothesis-5-perception-of-key-elements)
   - [Hypothesis #6: SUS satisfaction](#hypothesis-6-frictionless-experience-and-positive-impact)
   - [Moderator observations](#general-moderator-observations)
+  - [Evidences](#evidences)
 - [Project Feasibility](#project-feasibility)
   - [Technical Feasibility](#technical-feasibility)
   - [Operational Feasibility](#operational-feasibility)
@@ -18,6 +19,8 @@
 ---
 
 # Usability Testing
+
+> All usability testing sessions were conducted **virtually via Microsoft Teams**. Each participant joined a video call where they shared their screen while the moderator observed and recorded the session.
 
 ## Participant profiles
 
@@ -279,6 +282,23 @@
 - The link to the official source was found by everyone, but its position at the bottom of the detail view required scrolling and caused delays for participants without experience.
 - Search term persistence worked correctly and was well received, though participants without experience took a few seconds to notice the term was still active.
 - The search bar was the most visible element for all 3 participants, indicating that the visual hierarchy of the main entry point is well executed.
+
+---
+
+## Evidences
+
+**Nicolás Uribe**
+
+![Nicolás Uribe](https://github.com/user-attachments/assets/1979c061-f69f-4e4f-a29f-00a33db6675e)
+
+**Valentina Zapata**
+
+![Valentina Zapata](https://github.com/user-attachments/assets/a92d457f-9695-4dee-b351-5b8accb31f0b)
+
+**Juan David Velásquez Restrepo**
+
+![Juan David Velásquez Restrepo](https://github.com/user-attachments/assets/0228575f-562c-44f5-84ec-faf9976072df)
+
 
 ---
 
